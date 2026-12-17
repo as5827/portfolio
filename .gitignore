@@ -7,6 +7,8 @@ tools/font-chars.txt
 tools/asset_manifest.json
 
 # old deployment scratch scripts
+tools/check_*.js
+tools/diag_*.js
 check_remote.js
 init_payload.json
 init_repo.py

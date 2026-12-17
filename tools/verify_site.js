@@ -25,7 +25,7 @@ const BASE = 'http://127.0.0.1:8791/index.html';
 
   // AI scenes
   for (let i = 0; i < 4; i++) {
-    await page.evaluate(i => { const s = document.querySelectorAll('.ai-step')[i]; const r = s.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r.top + r.height / 2 - innerHeight / 2); }, i);
+    await page.evaluate(i => { const s = document.querySelectorAll('.ai-step')[i]; const r = s.getBoundingClientRect(); window.scrollTo({ top: window.scrollY + r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); }, i);
     await page.waitForTimeout(650);
     console.log('ai scene', i + 1, await page.evaluate(() => ({ idx: document.getElementById('aiIndex').textContent, cap: document.getElementById('aiCaption').textContent, active: document.querySelector('.ai-shot.is-active').dataset.scene, step: document.querySelector('.ai-step.is-active').dataset.scene })));
   }
@@ -52,7 +52,7 @@ const BASE = 'http://127.0.0.1:8791/index.html';
   }
 
   // github link clickable (stacking)
-  await page.evaluate(() => window.scrollTo(0, document.getElementById('projects').offsetTop - 80));
+  await page.evaluate(() => { const card = document.querySelector('.project[data-project="ycyw"]'); window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 200, behavior: 'instant' }); });
   await page.waitForTimeout(400);
   const topEl = await page.evaluate(() => {
     const a = document.querySelector('.project[data-project="ycyw"] .project-gh');
