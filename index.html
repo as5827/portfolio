@@ -1,399 +1,1672 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#070a11">
   <title>张晨 · AI 产品运营作品集</title>
-  <meta name="description" content="张晨的 AI 产品运营 / 内容增长作品集：微信公众号、抖音短视频、AI 内容与数据项目。">
+  <meta name="description" content="张晨的 AI 产品运营 / 内容运营作品集：微信公众号、抖音短视频、AI 内容与数据项目，以及和 AI 协作的工作方法。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="张晨 · AI 产品运营作品集">
-  <meta property="og:description" content="内容运营 / 用户增长 / 公众号 / 抖音 / AI 项目。">
+  <meta property="og:description" content="内容有手感，AI 有章法。公众号 19 篇 / 抖音短视频 / 一城一味 / 低卡轻食 / 用户分层 / MirrorOS。">
   <meta property="og:url" content="https://as5827.github.io/portfolio/">
-  <meta property="og:image" content="https://as5827.github.io/portfolio/assets/page-1.png">
+  <meta property="og:image" content="https://as5827.github.io/portfolio/assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
   <style>
-    :root {
-      --navy: #17324f;
-      --blue: #2f6feb;
-      --text: #222b36;
-      --muted: #5c6878;
-      --line: #d9e2ec;
-      --pale: #f3f7fc;
-      --bg: #f5f7fb;
-      --white: #ffffff;
+    @font-face {
+      font-family: "ZCSerif";
+      src: url("assets/fonts/zc-serif.woff2") format("woff2");
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
     }
+
+    :root {
+      --ink: #070a11;
+      --ink-2: #0a0f1a;
+      --ink-3: #0e1524;
+      --panel: rgba(255, 255, 255, 0.035);
+      --panel-2: rgba(255, 255, 255, 0.06);
+      --line: rgba(255, 255, 255, 0.085);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text: #f2f5fa;
+      --muted: #98a4ba;
+      --dim: #68758c;
+      --mint: #7cf5d0;
+      --blue: #7aa2ff;
+      --violet: #b49bff;
+      --coral: #ff9076;
+      --paper: #f3ebdc;
+      --ink-on-paper: #2b2319;
+      --serif: "ZCSerif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "DengXian", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max: 1180px;
+    }
+
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    html.intro-lock, html.menu-open, html.modal-open { overflow: hidden; }
     body {
       margin: 0;
-      background: var(--bg);
+      background: var(--ink);
       color: var(--text);
-      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-
-    /* ---------- hero ---------- */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 72px 0 54px;
-      background:
-        radial-gradient(900px 420px at 88% -10%, rgba(47, 111, 235, 0.32), transparent 65%),
-        radial-gradient(520px 340px at 8% 110%, rgba(81, 164, 255, 0.18), transparent 65%),
-        var(--navy);
-      color: #fff;
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -150px;
-      top: -150px;
-      width: 480px;
-      height: 480px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-    .eyebrow {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      color: #9fc0ff;
-    }
-    .hero h1 {
-      margin: 18px 0 4px;
-      font-size: clamp(42px, 6vw, 64px);
-      line-height: 1.05;
-      letter-spacing: 0.04em;
-    }
-    .hero h2 {
-      margin: 0;
-      font-size: clamp(22px, 3vw, 32px);
-      line-height: 1.35;
-      font-weight: 600;
-      color: #dce9ff;
-    }
-    .hero .sub {
-      margin: 12px 0 0;
-      color: #aabfdd;
+      font-family: var(--sans);
       font-size: 15px;
-      letter-spacing: 0.02em;
-    }
-    .hero .bio {
-      max-width: 700px;
-      margin: 20px 0 0;
-      color: #d3e0f1;
-      font-size: 15px;
-      line-height: 1.85;
-    }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
-    .btn.primary:hover { background: #4b85f2; border-color: #4b85f2; }
-    .btn.ghost { color: #fff; background: rgba(255, 255, 255, 0.04); }
-    .btn.ghost:hover { background: rgba(255, 255, 255, 0.12); }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 18px;
-      margin-top: 44px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-    }
-    .stat .num {
-      display: block;
-      font-size: 30px;
-      line-height: 1;
-      font-weight: 700;
-      color: #fff;
-    }
-    .stat .label {
-      display: block;
-      margin-top: 8px;
-      color: #9db4d4;
-      font-size: 12px;
-    }
-
-    /* ---------- sections ---------- */
-    section { padding: 64px 0; }
-    section.white { background: var(--white); }
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-    .section-head .num {
-      color: #b7cdf0;
-      font-size: 30px;
-      line-height: 1;
-      font-weight: 700;
-    }
-    .section-head h3 {
-      margin: 0;
-      color: var(--navy);
-      font-size: 24px;
-      line-height: 1.2;
-    }
-    .section-head p {
-      margin: 0 0 0 auto;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* ---------- pages ---------- */
-    .pages {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
-    }
-    .page {
-      display: block;
-      background: var(--white);
-      border: 1px solid var(--line);
-      padding: 10px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .page:hover {
-      transform: translateY(-3px);
-      border-color: #b8cdf0;
-      box-shadow: 0 16px 34px rgba(23, 50, 79, 0.12);
-    }
-    .page img {
-      display: block;
-      width: 100%;
-      height: auto;
-      background: #fff;
-    }
-    .page .cap {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 4px 2px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-    .page .cap strong { color: var(--navy); font-weight: 600; }
-
-    /* ---------- project cards ---------- */
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .card {
-      display: block;
-      background: var(--white);
-      border: 1px solid var(--line);
-      padding: 22px 22px 20px;
-      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: #aac3ef;
-      box-shadow: 0 14px 28px rgba(23, 50, 79, 0.08);
-    }
-    .card h4 {
-      margin: 0 0 6px;
-      color: var(--navy);
-      font-size: 17px;
-      line-height: 1.35;
-    }
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
       line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
     }
-    .card .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
     }
-    .card .tag {
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--pale);
-      color: #456794;
-      font-size: 11px;
-    }
-    .card .arrow {
-      display: inline-block;
-      margin-top: 14px;
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 600;
-    }
+    ::selection { background: rgba(124, 245, 208, 0.28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+    button { font: inherit; color: inherit; }
+    h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    :focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; border-radius: 4px; }
 
-    /* ---------- contact ---------- */
-    .contact {
-      padding: 46px 0;
-      background: var(--navy);
-      color: #fff;
+    .wrap { width: min(var(--max), calc(100% - 80px)); margin-inline: auto; }
+    .section { position: relative; padding: 124px 0; }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-bottom: 10px;
     }
-    .contact .wrap {
-      display: flex;
-      justify-content: space-between;
-      gap: 32px;
-      align-items: flex-start;
+    .grad-text {
+      background: linear-gradient(100deg, var(--mint), var(--blue) 55%, var(--violet));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
-    .contact h3 { margin: 0 0 8px; font-size: 22px; }
-    .contact p { margin: 0; max-width: 600px; color: #afc2dc; font-size: 14px; line-height: 1.8; }
-    .contact .links { display: flex; flex-direction: column; gap: 8px; font-size: 14px; text-align: right; }
-    .contact .links a { color: #dbe8ff; }
-    .contact .links a:hover { color: #fff; text-decoration: underline; }
-    .contact .muted { color: #8fa6c4; font-size: 12px; }
+    .serif { font-family: var(--serif); }
 
-    footer {
-      padding: 18px 0;
-      background: #10263b;
-      color: #7f97b6;
-      font-size: 11px;
-      text-align: center;
-    }
+    /* progress */
+    .progress { position: fixed; left: 0; top: 0; z-index: 1001; width: 100%; height: 2px; background: transparent; pointer-events: none; }
+    .progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--mint), var(--blue), var(--violet)); }
+    .skip-link { position: fixed; left: 16px; top: -60px; z-index: 2000; padding: 10px 16px; background: var(--mint); color: #04100c; border-radius: 8px; font-size: 13px; transition: top 0.2s; }
+    .skip-link:focus { top: 16px; }
 
-    @media (max-width: 820px) {
-      .wrap { width: min(100% - 32px, 1120px); }
-      section { padding: 48px 0; }
-      .stats { grid-template-columns: repeat(3, 1fr); }
-      .section-head { flex-wrap: wrap; }
-      .section-head p { flex-basis: 100%; margin-left: 46px; }
-      .contact .wrap { flex-direction: column; }
-      .contact .links { text-align: left; }
+    /* intro */
+    .intro { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: transparent; pointer-events: none; }
+    .intro-panel { position: absolute; left: 0; width: 100%; height: 50%; background: #05070c; transition: transform 0.9s var(--ease); }
+    .intro-panel.top { top: 0; }
+    .intro-panel.bottom { bottom: 0; }
+    .intro-center { position: relative; z-index: 1; text-align: center; transition: opacity 0.45s ease, transform 0.6s var(--ease); }
+    .intro-mark { width: 62px; height: 62px; margin: 0 auto 18px; border-radius: 18px; display: grid; place-items: center; font-family: var(--serif); font-weight: 900; font-size: 22px; color: #04110c; background: linear-gradient(135deg, var(--mint), var(--blue)); box-shadow: 0 0 50px rgba(124, 245, 208, 0.25); }
+    .intro-name { font-family: var(--serif); font-weight: 900; font-size: 42px; letter-spacing: 0.08em; }
+    .intro-line { width: 150px; height: 1px; margin: 16px auto; background: linear-gradient(90deg, transparent, var(--mint), transparent); }
+    .intro-tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.28em; color: var(--muted); }
+    .intro.is-done .intro-panel.top { transform: translateY(-101%); }
+    .intro.is-done .intro-panel.bottom { transform: translateY(101%); }
+    .intro.is-done .intro-center { opacity: 0; transform: translateY(-12px); }
+
+    /* nav */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; border-bottom: 1px solid transparent; transition: background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease; }
+    .nav.scrolled { background: rgba(7, 10, 17, 0.76); border-color: var(--line); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, var(--mint), var(--blue)); color: #04110c; font-family: var(--serif); font-weight: 900; font-size: 14px; }
+    .brand-name { font-weight: 650; font-size: 15px; letter-spacing: 0.06em; line-height: 1.1; }
+    .brand-sub { display: block; font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--dim); font-weight: 400; margin-top: 4px; }
+    .nav-links { display: flex; align-items: center; gap: 2px; }
+    .nav-links a { padding: 8px 13px; border-radius: 999px; color: var(--muted); font-size: 13px; transition: color 0.25s, background 0.25s; }
+    .nav-links a:hover { color: #fff; background: rgba(255, 255, 255, 0.055); }
+    .nav-links a.active { color: var(--mint); background: rgba(124, 245, 208, 0.08); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-pdf { display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 12.5px; color: #e7ecf5; transition: border-color 0.25s, background 0.25s; }
+    .nav-pdf:hover { border-color: rgba(124, 245, 208, 0.55); background: rgba(124, 245, 208, 0.07); }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line-strong); border-radius: 12px; background: transparent; cursor: pointer; position: relative; }
+    .menu-toggle span { position: absolute; left: 12px; width: 18px; height: 1.5px; background: #fff; transition: transform 0.3s var(--ease), opacity 0.2s; }
+    .menu-toggle span:nth-child(1) { top: 14px; }
+    .menu-toggle span:nth-child(2) { top: 20px; }
+    .menu-toggle span:nth-child(3) { top: 26px; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    .mobile-menu { position: fixed; inset: 0; z-index: 999; background: rgba(5, 7, 12, 0.97); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 100px 32px 40px; opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0.35s; }
+    .mobile-menu.open { opacity: 1; visibility: visible; }
+    .mobile-menu a { font-family: var(--serif); font-size: 34px; line-height: 1.4; color: #eef2f8; border-bottom: 1px solid var(--line); padding: 10px 0; display: flex; align-items: baseline; justify-content: space-between; }
+    .mobile-menu a span { font-family: var(--mono); font-size: 11px; color: var(--mint); letter-spacing: 0.1em; }
+    .mobile-menu .mm-foot { margin-top: 26px; color: var(--muted); font-size: 13px; }
+
+    /* buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 600; border: 1px solid var(--line-strong); transition: transform 0.25s var(--ease), border-color 0.25s, background 0.25s, box-shadow 0.25s; cursor: pointer; background: transparent; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary { background: linear-gradient(100deg, var(--mint), #8fd0ff 55%, var(--blue)); color: #05110c; border-color: transparent; box-shadow: 0 12px 34px rgba(124, 245, 208, 0.18); }
+    .btn.primary:hover { box-shadow: 0 18px 42px rgba(124, 245, 208, 0.28); }
+    .btn.ghost:hover { border-color: rgba(124, 245, 208, 0.5); background: rgba(124, 245, 208, 0.06); }
+    .btn .arr { transition: transform 0.25s var(--ease); }
+    .btn:hover .arr { transform: translate(2px, -2px); }
+
+    /* reveal */
+    .js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.85s var(--ease), transform 0.9s var(--ease); transition-delay: var(--d, 0s); }
+    .js [data-reveal].in { opacity: 1; transform: none; }
+
+    /* section head */
+    section[id] { scroll-margin-top: 90px; }
+    .section-head { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 22px; padding-bottom: 22px; margin-bottom: 56px; border-bottom: 1px solid var(--line); }
+    .sec-no { font-family: var(--serif); font-weight: 900; font-size: 62px; line-height: 0.9; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25); letter-spacing: -0.02em; }
+    .section-head h2 { font-family: var(--serif); font-weight: 900; font-size: clamp(32px, 3.6vw, 50px); line-height: 1.05; letter-spacing: -0.01em; }
+    .sec-note { color: var(--dim); font-size: 12.5px; text-align: right; line-height: 1.6; max-width: 280px; }
+    .statement { font-family: var(--serif); font-weight: 900; font-size: clamp(32px, 3.7vw, 52px); line-height: 1.14; letter-spacing: -0.01em; }
+    .lede { color: var(--muted); font-size: 15.5px; line-height: 1.9; max-width: 680px; }
+
+    /* hero */
+    .hero { position: relative; min-height: 100svh; padding: 140px 0 70px; display: flex; align-items: center; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; pointer-events: none; background:
+      radial-gradient(58% 55% at 80% 10%, rgba(122, 162, 255, 0.20), transparent 70%),
+      radial-gradient(45% 50% at 92% 82%, rgba(255, 144, 118, 0.16), transparent 70%),
+      radial-gradient(40% 40% at 12% 78%, rgba(124, 245, 208, 0.075), transparent 70%);
+    }
+    .hero-bg::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px); background-size: 84px 84px; mask-image: radial-gradient(75% 75% at 50% 40%, #000 20%, transparent 80%); -webkit-mask-image: radial-gradient(75% 75% at 50% 40%, #000 20%, transparent 80%); opacity: 0.5; }
+    .hero-spot { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(420px 420px at var(--mx, 72%) var(--my, 34%), rgba(124, 245, 208, 0.11), transparent 70%); transition: background 0.3s linear; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 40px; align-items: center; width: min(var(--max), calc(100% - 80px)); margin-inline: auto; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.22em; color: var(--muted); }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px rgba(124, 245, 208, 0.1); }
+    .hero-title { font-family: var(--serif); font-weight: 900; font-size: clamp(52px, 6.4vw, 96px); line-height: 1.0; letter-spacing: -0.02em; margin: 24px 0 20px; }
+    .hero-title .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+    .hero-title .line > span { display: block; transform: translateY(0); }
+    .js .hero-title .line > span { transform: translateY(112%); transition: transform 1.05s var(--ease); }
+    .js body.ready .hero-title .line:nth-child(1) > span { transform: none; transition-delay: 0.05s; }
+    .js body.ready .hero-title .line:nth-child(2) > span { transform: none; transition-delay: 0.16s; }
+    .hero-title em { font-style: normal; background: linear-gradient(100deg, var(--mint), #8fd0ff 52%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-role { font-size: clamp(17px, 1.6vw, 21px); color: #dfe7f4; font-weight: 550; letter-spacing: 0.03em; }
+    .hero-bio { max-width: 620px; margin-top: 14px; color: var(--muted); font-size: 15px; line-height: 1.85; }
+    .hero-now { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: #bfcbdd; background: rgba(255, 255, 255, 0.025); }
+    .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); position: relative; flex: none; }
+    .pulse-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid rgba(124, 245, 208, 0.45); animation: pulse 2.2s ease-out infinite; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .hero-stat b { display: block; font-size: clamp(24px, 2.4vw, 34px); line-height: 1; font-weight: 750; letter-spacing: -0.02em; }
+    .hero-stat span { display: block; margin-top: 8px; color: var(--dim); font-size: 11.5px; }
+    .js .hero-role, .js .hero-bio, .js .hero-now, .js .hero-actions, .js .hero-stats, .js .hero-eyebrow { opacity: 0; transform: translateY(14px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+    .js body.ready .hero-eyebrow { opacity: 1; transform: none; transition-delay: 0.1s; }
+    .js body.ready .hero-role { opacity: 1; transform: none; transition-delay: 0.35s; }
+    .js body.ready .hero-bio { opacity: 1; transform: none; transition-delay: 0.45s; }
+    .js body.ready .hero-now { opacity: 1; transform: none; transition-delay: 0.55s; }
+    .js body.ready .hero-actions { opacity: 1; transform: none; transition-delay: 0.62s; }
+    .js body.ready .hero-stats { opacity: 1; transform: none; transition-delay: 0.72s; }
+    .hero-stage { position: relative; height: 600px; perspective: 1200px; }
+    .stage-inner { position: absolute; inset: 0; transition: transform 0.3s ease-out; transform-style: preserve-3d; }
+    .stage-orb { position: absolute; left: 50%; top: 50%; width: 420px; height: 420px; transform: translate(-50%, -50%); border-radius: 50%; background: conic-gradient(from 0deg, rgba(124, 245, 208, 0.16), rgba(122, 162, 255, 0.22), rgba(180, 155, 255, 0.14), rgba(255, 144, 118, 0.16), rgba(124, 245, 208, 0.16)); filter: blur(60px); opacity: 0.8; animation: spin 26s linear infinite; }
+    .stage-ring { position: absolute; left: 50%; top: 50%; width: 360px; height: 360px; transform: translate(-50%, -50%); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 50%; }
+    .stage-ring::before { content: ""; position: absolute; inset: 24px; border: 1px dashed rgba(255, 255, 255, 0.08); border-radius: 50%; }
+    .stage-card { position: absolute; overflow: hidden; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.17); background: #0b0f18; box-shadow: 0 34px 80px rgba(0, 0, 0, 0.52); }
+    .stage-card img { display: block; width: 100%; height: auto; }
+    .stage-card .stage-cap { position: absolute; left: 10px; bottom: 10px; right: 10px; padding: 7px 10px; border-radius: 10px; background: rgba(7, 10, 17, 0.74); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 10.5px; color: #dfe7f4; display: flex; justify-content: space-between; gap: 8px; }
+    .stage-cap span { color: var(--mint); font-family: var(--mono); font-size: 9px; }
+    .stage-phone { width: 232px; }
+    .stage-phone.one { left: 2%; top: 8%; rotate: -7deg; animation: float-a 9s ease-in-out infinite; z-index: 2; }
+    .stage-phone.two { right: 0; top: 17%; rotate: 6deg; animation: float-b 11s ease-in-out infinite; z-index: 3; }
+    .stage-wide { width: 318px; left: 18%; bottom: 0; rotate: -2.5deg; animation: float-c 13s ease-in-out infinite; z-index: 4; }
+    .stage-status { position: absolute; left: 50%; top: 2%; transform: translateX(-50%); z-index: 6; display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(124, 245, 208, 0.28); background: rgba(7, 10, 17, 0.78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: #dff6ef; white-space: nowrap; }
+    .stage-status b { color: var(--mint); font-weight: 600; }
+    .scroll-cue { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--dim); font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.2em; }
+    .scroll-cue i { display: block; width: 1px; height: 38px; background: linear-gradient(var(--mint), transparent); animation: cue 2s ease-in-out infinite; }
+
+    /* marquee */
+    .marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.016); overflow: hidden; padding: 15px 0; }
+    .marquee-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-group { display: flex; align-items: center; gap: 34px; padding-right: 34px; }
+    .marquee-group span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; color: var(--dim); white-space: nowrap; text-transform: uppercase; }
+    .marquee-group i { font-style: normal; color: rgba(124, 245, 208, 0.65); font-size: 10px; }
+
+    /* profile */
+    .profile { background: linear-gradient(180deg, rgba(255, 255, 255, 0.012), transparent 60%); }
+    .profile-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 64px; align-items: start; }
+    .portrait-card { position: sticky; top: 104px; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: #0b111c; }
+    .portrait-img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #1b4f9c; }
+    .portrait-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+    .portrait-img::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, rgba(11, 17, 28, 0.96)); }
+    .portrait-meta { position: relative; padding: 18px 20px 20px; }
+    .portrait-meta b { display: block; font-size: 16px; }
+    .portrait-meta span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .portrait-meta .mini { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-tag { padding: 4px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); color: #b9c5d8; font-size: 10.5px; }
+    .profile-lead { font-size: clamp(21px, 2vw, 28px); line-height: 1.65; color: #dbe3f0; font-weight: 450; }
+    .profile-lead strong { color: #fff; font-weight: 650; }
+    .profile-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 28px 0 34px; }
+    .point { padding: 16px 16px 14px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, 0.022); }
+    .point b { display: block; font-size: 13px; color: #e9eff8; margin-bottom: 4px; }
+    .point span { color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .timeline { border-left: 1px solid var(--line); padding-left: 24px; display: grid; gap: 22px; }
+    .tl-item { position: relative; }
+    .tl-item::before { content: ""; position: absolute; left: -28.5px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px rgba(124, 245, 208, 0.1); }
+    .tl-date { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; color: var(--mint); }
+    .tl-item h4 { margin-top: 4px; font-size: 15.5px; font-weight: 650; }
+    .tl-item p { margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 30px; }
+    .chip { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.022); color: #b8c4d7; font-size: 11.5px; }
+
+    /* content */
+    .content { background: radial-gradient(60% 42% at 86% 12%, rgba(255, 144, 118, 0.06), transparent 70%); }
+    .content-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 76px; align-items: center; }
+    .phone-wrap { position: relative; display: flex; justify-content: center; }
+    .flow-phone { position: relative; width: 352px; transform: rotate(-1.6deg); transition: transform 0.6s var(--ease); }
+    .phone-wrap:hover .flow-phone { transform: rotate(0deg) translateY(-4px); }
+    .phone-shell { border-radius: 44px; border: 9px solid #171c26; background: #f5f0e5; overflow: hidden; box-shadow: 0 44px 100px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.1); position: relative; }
+    .phone-shell::before { content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 86px; height: 22px; border-radius: 999px; background: #171c26; z-index: 2; }
+    .wa-status { display: flex; justify-content: space-between; padding: 14px 22px 8px; color: #5e5347; font-family: var(--mono); font-size: 9.5px; }
+    .wa-head { display: flex; align-items: center; gap: 10px; padding: 12px 18px 10px; border-bottom: 1px solid rgba(43, 35, 25, 0.08); color: #32281d; font-size: 12.5px; }
+    .wa-head .back { font-size: 17px; line-height: 1; }
+    .wa-head .more { margin-left: auto; letter-spacing: 0.1em; color: #7a6c5c; }
+    .wa-article { padding: 20px 22px 26px; color: var(--ink-on-paper); }
+    .wa-article .label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.13em; color: #a04a36; text-transform: uppercase; }
+    .wa-article h3 { font-family: var(--serif); font-weight: 900; font-size: 24px; line-height: 1.3; margin: 10px 0 14px; letter-spacing: -0.01em; }
+    .wa-article p { font-size: 12.4px; line-height: 1.85; margin-bottom: 9px; color: #4c4135; }
+    .wa-article .lead { font-weight: 700; color: #31271d; }
+    .wa-article .wa-foot { border-top: 1px solid rgba(43, 35, 25, 0.12); margin-top: 14px; padding-top: 10px; color: #8a7a67; font-size: 9.5px; }
+    .float-tag { position: absolute; z-index: 3; padding: 9px 13px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(7, 10, 17, 0.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-size: 11px; color: #e3ebf7; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); }
+    .float-tag b { color: var(--mint); font-family: var(--mono); font-size: 13px; margin-right: 5px; }
+    .tag-a { right: -18px; top: 42px; }
+    .tag-b { left: -38px; bottom: 22px; }
+    .content-copy .statement { margin-bottom: 20px; }
+    .bullets { display: grid; gap: 14px; margin: 26px 0 30px; }
+    .bullets li { position: relative; padding-left: 22px; color: var(--muted); font-size: 14px; line-height: 1.82; }
+    .bullets li::before { content: ""; position: absolute; left: 2px; top: 0.78em; width: 7px; height: 7px; transform: rotate(45deg); background: linear-gradient(135deg, var(--coral), var(--mint)); border-radius: 1px; }
+    .bullets strong { color: #dce6f4; font-weight: 600; }
+    .flow-label { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; color: var(--dim); margin-bottom: 14px; }
+    .flow-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; overflow: hidden; padding: 0 2px 2px; }
+    .flow span { position: relative; padding-top: 22px; text-align: center; font-size: 10.5px; color: var(--muted); }
+    .flow span::before { content: ""; position: absolute; left: 50%; top: 5px; width: 8px; height: 8px; border-radius: 50%; transform: translateX(-50%); background: var(--mint); box-shadow: 0 0 0 4px rgba(124, 245, 208, 0.1); }
+    .flow span::after { content: ""; position: absolute; left: 50%; top: 9px; width: 100%; height: 1px; background: linear-gradient(90deg, rgba(124, 245, 208, 0.45), rgba(255, 255, 255, 0.06)); }
+    .flow span:last-child::after { display: none; }
+    .video-band { margin-top: 110px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: 56px; align-items: center; }
+    .frames { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .frame { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line-strong); background: #101622; box-shadow: 0 26px 60px rgba(0, 0, 0, 0.42); transition: transform 0.5s var(--ease), box-shadow 0.5s; cursor: zoom-in; }
+    .frame:nth-child(1) { rotate: -1.2deg; }
+    .frame:nth-child(2) { rotate: 1.2deg; margin-top: 22px; }
+    .frame:hover { transform: translateY(-5px); rotate: 0deg; box-shadow: 0 34px 76px rgba(0, 0, 0, 0.55); }
+    .frame img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.7s var(--ease); }
+    .frame:hover img { transform: scale(1.04); }
+    .frame figcaption { position: absolute; left: 12px; bottom: 12px; padding: 5px 9px; border-radius: 999px; background: rgba(7, 10, 17, 0.75); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.12); font-size: 10px; color: #e1e9f4; }
+    .frames-tag { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; padding: 9px 14px; border-radius: 999px; background: rgba(7, 10, 17, 0.8); border: 1px solid rgba(255, 255, 255, 0.18); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: #fff; white-space: nowrap; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5); }
+    .video-copy .statement { font-size: clamp(28px, 3vw, 40px); margin-bottom: 18px; }
+    .video-copy p { color: var(--muted); font-size: 14px; line-height: 1.85; }
+    .video-list { display: grid; gap: 8px; margin-top: 18px; }
+    .video-list li { color: #c0cbdb; font-size: 12.5px; display: flex; align-items: center; gap: 9px; }
+    .video-list li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--coral); flex: none; }
+
+    /* AI collaboration */
+    .ai { background: radial-gradient(55% 40% at 18% 15%, rgba(122, 162, 255, 0.09), transparent 70%), linear-gradient(180deg, #06090f, #080c15 45%, #06090f); }
+    .ai-intro { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 60px; align-items: end; margin-bottom: 70px; }
+    .ai-intro .lede { padding-bottom: 6px; }
+    .ai-layout { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: 64px; align-items: start; }
+    .ai-visual { position: relative; align-self: stretch; }
+    .ai-sticky { position: sticky; top: 98px; }
+    .ai-frame { position: relative; border-radius: 26px; border: 1px solid var(--line-strong); background: rgba(9, 13, 22, 0.9); overflow: hidden; box-shadow: 0 46px 110px rgba(0, 0, 0, 0.55); }
+    .ai-frame::before { content: ""; position: absolute; inset: -1px; border-radius: 26px; padding: 1px; background: linear-gradient(130deg, rgba(124, 245, 208, 0.5), transparent 30%, transparent 70%, rgba(122, 162, 255, 0.45)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+    .ai-frame-bar { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.025); font-family: var(--mono); font-size: 10px; color: var(--dim); }
+    .dots { display: flex; gap: 5px; }
+    .dots i { width: 6px; height: 6px; border-radius: 50%; background: #3b4559; }
+    .dots i:nth-child(1) { background: #ff7b6b; }
+    .dots i:nth-child(2) { background: #ffc46b; }
+    .dots i:nth-child(3) { background: #6fe0b0; }
+    .ai-frame-title { color: #aebbd1; letter-spacing: 0.08em; }
+    .ai-frame-status { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--mint); letter-spacing: 0.1em; }
+    .ai-stage { position: relative; height: clamp(300px, 38vh, 400px); background: #070b13; overflow: hidden; transition: height 0.6s var(--ease); }
+    .ai-stage.is-tall { height: clamp(420px, 52vh, 560px); }
+    .ai-shot { position: absolute; inset: 0; opacity: 0; transform: scale(1.035); transition: opacity 0.7s ease, transform 1.1s var(--ease); }
+    .ai-shot.is-active { opacity: 1; transform: none; }
+    .ai-shot::before { content: ""; position: absolute; inset: -24px; background: var(--bg) center / cover no-repeat; filter: blur(34px) saturate(1.25); opacity: 0.28; transform: scale(1.1); }
+    .ai-shot img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; padding: 16px; }
+    .ai-frame-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 18px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, 0.02); color: var(--muted); font-size: 11.5px; }
+    .ai-count { font-family: var(--mono); color: var(--dim); white-space: nowrap; }
+    .ai-count b { color: var(--mint); font-size: 14px; font-weight: 600; }
+    .ai-caption { text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ai-steps { display: flex; flex-direction: column; }
+    .ai-step { min-height: 82vh; display: flex; flex-direction: column; justify-content: center; padding: 30px 0; opacity: 0.32; transition: opacity 0.5s ease; }
+    .ai-step:first-child { min-height: 64vh; }
+    .ai-step:last-child { min-height: 76vh; }
+    .ai-step.is-active { opacity: 1; }
+    .scene-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; color: var(--mint); margin-bottom: 14px; }
+    .ai-step h3 { font-family: var(--serif); font-weight: 900; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.16; letter-spacing: -0.01em; margin-bottom: 16px; }
+    .ai-step > p { color: var(--muted); font-size: 14px; line-height: 1.85; max-width: 520px; }
+    .roles { display: grid; gap: 0; margin-top: 24px; max-width: 520px; }
+    .roles > div { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+    .roles > div:last-child { border-bottom: 1px solid var(--line); }
+    .roles dt { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.15em; color: var(--mint); padding-top: 3px; }
+    .roles dd { color: #b6c2d5; font-size: 12.8px; line-height: 1.65; }
+    .scene-evidence { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+    .scene-evidence span { padding: 5px 9px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.025); color: #aebbd1; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.02em; }
+    .ai-scroll-hint { position: sticky; bottom: 18px; display: flex; justify-content: center; margin-top: 24px; }
+    .method-wrap { margin-top: 100px; }
+    .method-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+    .method-head h3 { font-family: var(--serif); font-weight: 900; font-size: clamp(24px, 2.6vw, 34px); }
+    .method-head span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--dim); }
+    .method { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+    .method li { padding: 20px 18px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255, 255, 255, 0.022); transition: border-color 0.3s, transform 0.3s var(--ease), background 0.3s; }
+    .method li:hover { border-color: rgba(124, 245, 208, 0.32); transform: translateY(-4px); background: rgba(124, 245, 208, 0.04); }
+    .method b { font-family: var(--mono); font-size: 10px; color: var(--mint); letter-spacing: 0.1em; }
+    .method h4 { margin: 8px 0 8px; font-size: 14px; }
+    .method p { color: var(--muted); font-size: 11.8px; line-height: 1.7; }
+
+    /* projects */
+    .projects { background: linear-gradient(180deg, #070a11, #080c15 40%, #070a11); }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+    .project { position: relative; border: 1px solid var(--line); border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.016)); transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.5s; }
+    .project:hover { transform: translateY(-7px); border-color: color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: 0 34px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent); }
+    .project-visual { position: relative; height: 340px; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(70% 80% at 70% 20%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%), #080c14; }
+    .project-visual::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px); background-size: 42px 42px; mask-image: linear-gradient(180deg, #000, transparent 85%); -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); opacity: 0.55; }
+    .project-visual .wm { position: absolute; right: 18px; top: 6px; font-family: var(--serif); font-weight: 900; font-size: 96px; line-height: 1; color: rgba(255, 255, 255, 0.045); letter-spacing: -0.05em; }
+    .p-shot { position: absolute; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.17); background: #0b0f18; box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5); transition: transform 0.7s var(--ease), rotate 0.7s var(--ease); }
+    .p-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .p-shot.phone { width: 156px; aspect-ratio: 750 / 1624; }
+    .p-shot.phone.wide { width: 178px; aspect-ratio: 780 / 1688; }
+    .p-shot.chart { width: 68%; aspect-ratio: 16 / 10; }
+    .p-shot.chart.small { width: 44%; }
+    .p-shot.chat { width: 44%; aspect-ratio: 800 / 1171; }
+    .v-ycyw .p1 { left: 6%; top: 12%; rotate: -5deg; z-index: 2; }
+    .v-ycyw .p2 { right: 7%; top: 18%; rotate: 5deg; z-index: 3; }
+    .project:hover .v-ycyw .p1 { rotate: -8deg; transform: translateY(-4px); }
+    .project:hover .v-ycyw .p2 { rotate: 8deg; transform: translateY(6px); }
+    .v-dika .p1 { left: 9%; top: 10%; rotate: -4deg; z-index: 2; }
+    .v-dika .p2 { right: 10%; top: 18%; rotate: 4deg; z-index: 3; }
+    .project:hover .v-dika .p1 { rotate: -7deg; transform: translateY(-3px); }
+    .project:hover .v-dika .p2 { rotate: 7deg; transform: translateY(5px); }
+    .v-douyin .p1 { left: 5%; top: 16%; rotate: -2deg; z-index: 2; }
+    .v-douyin .p2 { right: 4%; bottom: 7%; rotate: 3deg; z-index: 3; }
+    .project:hover .v-douyin .p1 { transform: translateY(-4px); }
+    .project:hover .v-douyin .p2 { transform: translateY(5px); }
+    .v-mirror .p1 { right: 6%; top: 8%; rotate: 3deg; z-index: 2; width: 46%; }
+    .v-mirror .p2 { left: 7%; top: 20%; rotate: -4deg; z-index: 3; width: 40%; }
+    .project:hover .v-mirror .p1 { rotate: 5deg; transform: translateY(4px); }
+    .project:hover .v-mirror .p2 { rotate: -6deg; transform: translateY(-4px); }
+    .project-visual .ev-chip { position: absolute; z-index: 5; left: 16px; bottom: 16px; padding: 7px 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); background: rgba(7, 10, 17, 0.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-family: var(--mono); font-size: 9px; letter-spacing: 0.06em; color: #e5edf8; display: flex; align-items: center; gap: 7px; }
+    .project-visual .ev-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .project-body { padding: 25px 26px 22px; position: relative; }
+    .project-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; color: var(--dim); text-transform: uppercase; }
+    .project-meta b { color: var(--accent); font-weight: 500; }
+    .project h3 { font-family: var(--serif); font-weight: 900; font-size: clamp(21px, 2vw, 27px); line-height: 1.28; margin: 14px 0 8px; }
+    .project-desc { color: var(--muted); font-size: 13px; line-height: 1.72; min-height: 45px; }
+    .project-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .pm b { display: block; font-size: 17px; line-height: 1.1; color: #eef3fa; letter-spacing: -0.02em; }
+    .pm span { display: block; margin-top: 5px; color: var(--dim); font-size: 10px; line-height: 1.4; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .project-tags span { padding: 4px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); color: #aebbd1; font-size: 10px; }
+    .project-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .project-cta { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--accent); font-weight: 600; }
+    .project-cta i { font-style: normal; transition: transform 0.3s var(--ease); }
+    .project:hover .project-cta i { transform: translateX(4px); }
+    .project-gh { position: relative; z-index: 5; display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; transition: color 0.2s; }
+    .project-gh:hover { color: #fff; }
+    .project-hit { position: absolute; inset: 0; z-index: 4; background: transparent; border: 0; cursor: pointer; }
+    .project-hit:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 24px; }
+    .more-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 30px; color: var(--dim); font-size: 12px; }
+    .more-line a { color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: color 0.2s; }
+    .more-line a:hover { color: var(--mint); }
+
+    /* fit */
+    .fit { background: radial-gradient(55% 50% at 80% 30%, rgba(124, 245, 208, 0.055), transparent 70%); }
+    .fit-head { max-width: 760px; margin-bottom: 44px; }
+    .fit-head .statement { margin-bottom: 14px; }
+    .fit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .fit-card { border-top: 1px solid var(--line); padding: 22px 4px 0; }
+    .fit-card .n { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--mint); }
+    .fit-card h3 { font-family: var(--serif); font-weight: 900; font-size: 22px; margin: 10px 0 8px; }
+    .fit-card p { color: var(--muted); font-size: 12.8px; line-height: 1.75; }
+    .fit-band { margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; padding: 20px 24px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255, 255, 255, 0.022); }
+    .fit-band .pulse-dot { background: var(--mint); }
+    .fit-band b { color: #eaf0f8; font-weight: 550; }
+    .fit-band span { color: var(--muted); font-size: 12.5px; }
+    .fit-band .spacer { flex: 1; }
+    .fit-band a { color: var(--mint); font-size: 12px; }
+
+    /* book */
+    .book { background: linear-gradient(180deg, rgba(255, 255, 255, 0.012), transparent); }
+    .book-layout { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 56px; align-items: center; }
+    .book-copy .statement { margin-bottom: 18px; }
+    .book-copy p { color: var(--muted); font-size: 14px; line-height: 1.85; max-width: 430px; }
+    .book-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .book-note { margin-top: 18px; color: var(--dim); font-size: 11.5px; line-height: 1.7; }
+    .book-stage { display: flex; gap: 18px; overflow-x: auto; padding: 30px 10px 34px; perspective: 1600px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.2) transparent; }
+    .book-stage::-webkit-scrollbar { height: 6px; }
+    .book-stage::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 999px; }
+    .book-page { flex: 0 0 clamp(190px, 23vw, 270px); position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-strong); background: #f6f1e7; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48); transform: rotateY(-9deg); transition: transform 0.55s var(--ease), box-shadow 0.55s; scroll-snap-align: center; }
+    .book-page:nth-child(even) { transform: rotateY(-9deg) translateY(20px); }
+    .book-page:hover { transform: rotateY(0deg) translateY(-8px) scale(1.015); box-shadow: 0 36px 80px rgba(0, 0, 0, 0.62); }
+    .book-page img { display: block; width: 100%; height: auto; }
+    .book-page .bp-label { position: absolute; left: 10px; bottom: 10px; padding: 5px 9px; border-radius: 999px; background: rgba(7, 10, 17, 0.78); border: 1px solid rgba(255, 255, 255, 0.16); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #eef3fa; font-family: var(--mono); font-size: 9px; letter-spacing: 0.06em; }
+
+    /* contact */
+    .contact { padding-bottom: 44px; background: radial-gradient(50% 60% at 85% 20%, rgba(122, 162, 255, 0.1), transparent 70%), radial-gradient(40% 50% at 10% 80%, rgba(255, 144, 118, 0.08), transparent 70%); }
+    .contact-card { position: relative; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 32px; padding: clamp(40px, 6vw, 76px); background: linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02)); }
+    .contact-card::before { content: ""; position: absolute; right: -140px; top: -180px; width: 520px; height: 520px; border-radius: 50%; background: conic-gradient(from 30deg, rgba(124, 245, 208, 0.2), rgba(122, 162, 255, 0.18), rgba(180, 155, 255, 0.14), transparent 70%); filter: blur(50px); pointer-events: none; }
+    .contact-card > * { position: relative; }
+    .contact-card .statement { font-size: clamp(38px, 5.6vw, 78px); max-width: 900px; margin-bottom: 22px; }
+    .contact-card > p { color: var(--muted); font-size: 15px; line-height: 1.9; max-width: 640px; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .contact-info { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 38px; padding-top: 22px; border-top: 1px solid var(--line); color: #c3cfe0; font-size: 13px; }
+    .contact-info a { transition: color 0.2s; }
+    .contact-info a:hover { color: var(--mint); }
+    .contact-avail { margin-top: 16px; color: var(--dim); font-size: 12px; }
+    footer { padding: 0 0 30px; color: var(--dim); font-size: 11px; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 22px; }
+    footer .ai-note { color: #7f8da5; }
+
+    /* dialogs */
+    dialog { color: var(--text); }
+    .project-dialog { width: min(1120px, calc(100vw - 40px)); max-width: none; max-height: 90vh; padding: 0; border: 1px solid var(--line-strong); border-radius: 28px; background: #0b101b; overflow: hidden; box-shadow: 0 60px 140px rgba(0, 0, 0, 0.7); opacity: 0; transform: translateY(18px) scale(0.975); transition: opacity 0.32s ease, transform 0.42s var(--ease); }
+    .project-dialog[open] { display: block; opacity: 1; transform: none; }
+    .project-dialog.closing { opacity: 0; transform: translateY(14px) scale(0.98); }
+    @starting-style { .project-dialog[open] { opacity: 0; transform: translateY(18px) scale(0.975); } }
+    .project-dialog::backdrop { background: rgba(3, 5, 10, 0.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transition: opacity 0.3s ease; }
+    .project-dialog[open]::backdrop { opacity: 1; }
+    @starting-style { .project-dialog[open]::backdrop { opacity: 0; } }
+    .pd-shell { display: grid; grid-template-columns: 1.08fr 0.92fr; height: min(84vh, 760px); }
+    .pd-media { display: flex; flex-direction: column; min-height: 0; padding: 20px; background: #070a11; border-right: 1px solid var(--line); }
+    .pd-stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 18px; border: 1px solid var(--line); background: radial-gradient(60% 60% at 50% 40%, rgba(122, 162, 255, 0.1), transparent 70%), #0a0e17; }
+    .pd-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 10px; transition: opacity 0.25s ease; }
+    .pd-stage.is-switching img { opacity: 0; }
+    .pd-thumbs { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; padding-bottom: 2px; }
+    .pd-thumb { flex: 0 0 72px; height: 52px; padding: 0; border-radius: 9px; overflow: hidden; border: 1px solid var(--line); background: #0a0e17; cursor: pointer; opacity: 0.55; transition: opacity 0.2s, border-color 0.2s; }
+    .pd-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pd-thumb.active, .pd-thumb:hover { opacity: 1; border-color: rgba(124, 245, 208, 0.6); }
+    .pd-info { padding: 34px 34px 30px; overflow-y: auto; min-height: 0; }
+    .pd-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--mint); text-transform: uppercase; }
+    .pd-info h3 { font-family: var(--serif); font-weight: 900; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.2; margin: 12px 0 8px; }
+    .pd-role { color: #b7c3d6; font-size: 12.5px; }
+    .pd-summary { color: var(--muted); font-size: 13.5px; line-height: 1.82; margin-top: 16px; }
+    .pd-highlights { display: grid; gap: 11px; margin-top: 20px; }
+    .pd-highlights li { position: relative; padding-left: 20px; color: #c3cedf; font-size: 12.8px; line-height: 1.72; }
+    .pd-highlights li::before { content: ""; position: absolute; left: 2px; top: 0.75em; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(124, 245, 208, 0.09); }
+    .pd-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .pd-metrics .pm b { font-size: 16px; }
+    .pd-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+    .pd-tags span { padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; color: #aebbd1; font-size: 10px; }
+    .pd-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .pd-links a { display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 11.5px; color: #e3ebf7; transition: border-color 0.2s, background 0.2s; }
+    .pd-links a:hover { border-color: rgba(124, 245, 208, 0.5); background: rgba(124, 245, 208, 0.06); }
+    .pd-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--dim); font-size: 11px; line-height: 1.7; }
+    .pd-close, .lightbox-close { position: absolute; right: 16px; top: 16px; z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-strong); background: rgba(7, 10, 17, 0.72); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background 0.2s, transform 0.2s; }
+    .pd-close:hover, .lightbox-close:hover { background: rgba(255, 255, 255, 0.12); transform: rotate(90deg); }
+    .lightbox { width: min(1100px, calc(100vw - 32px)); max-width: none; max-height: 92vh; padding: 0; border: 1px solid var(--line-strong); border-radius: 20px; background: #05070c; overflow: hidden; box-shadow: 0 60px 140px rgba(0, 0, 0, 0.75); }
+    .lightbox[open] { display: grid; place-items: center; }
+    .lightbox img { display: block; max-width: 100%; max-height: 88vh; width: auto; height: auto; }
+    .lightbox::backdrop { background: rgba(3, 5, 10, 0.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .lightbox .lightbox-close { position: fixed; right: 22px; top: 22px; }
+
+    /* toast */
+    .toast { position: fixed; left: 50%; bottom: 32px; z-index: 3000; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 11px 18px; border-radius: 999px; border: 1px solid rgba(124, 245, 208, 0.4); background: rgba(7, 10, 17, 0.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #eef5f2; font-size: 12.5px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); transition: opacity 0.3s ease, transform 0.3s var(--ease); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @keyframes pulse { 0% { transform: scale(0.7); opacity: 0.8; } 70%, 100% { transform: scale(1.8); opacity: 0; } }
+    @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+    @keyframes float-a { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+    @keyframes float-b { 0%, 100% { translate: 0 0; } 50% { translate: 0 14px; } }
+    @keyframes float-c { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes cue { 0%, 100% { transform: scaleY(0.4); opacity: 0.4; } 50% { transform: scaleY(1); opacity: 1; } }
+
+    /* responsive */
+    @media (max-width: 1080px) {
+      .wrap { width: min(var(--max), calc(100% - 48px)); }
+      .nav-links a { padding: 8px 10px; font-size: 12.5px; }
+      .hero-grid { width: min(var(--max), calc(100% - 48px)); gap: 24px; }
+      .stage-phone { width: 196px; }
+      .stage-wide { width: 260px; left: 14%; }
+      .hero-stage { height: 520px; }
+      .method { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .fit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; }
+    }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-pdf { display: none; }
+      .menu-toggle { display: block; }
+      .hero { padding-top: 118px; align-items: flex-start; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-stage { height: 470px; margin-top: 22px; }
+      .hero-stats { max-width: 560px; }
+      .profile-grid { grid-template-columns: 1fr; gap: 34px; }
+      .portrait-card { position: relative; top: 0; max-width: 280px; }
+      .portrait-img { aspect-ratio: 4 / 4.6; }
+      .content-grid { grid-template-columns: 1fr; gap: 54px; }
+      .phone-wrap { order: 2; }
+      .video-band { grid-template-columns: 1fr; gap: 34px; margin-top: 80px; }
+      .ai-intro { grid-template-columns: 1fr; gap: 18px; margin-bottom: 40px; }
+      .ai-layout { display: block; }
+      .ai-visual { position: sticky; top: 68px; z-index: 6; background: #070a11; padding-bottom: 8px; }
+      .ai-sticky { position: static; }
+      .ai-stage, .ai-stage.is-tall { height: 38vh; min-height: 260px; }
+      .ai-step { min-height: 64vh; opacity: 0.36; }
+      .ai-step.is-active { opacity: 1; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-visual { height: 320px; }
+      .book-layout { grid-template-columns: 1fr; gap: 30px; }
+      .book-stage { margin: 0 -12px; }
+      .pd-shell { grid-template-columns: 1fr; grid-template-rows: 42% 1fr; height: min(88vh, 900px); }
+      .pd-media { border-right: 0; border-bottom: 1px solid var(--line); height: auto; }
+      .pd-info { padding: 26px 24px 30px; }
     }
     @media (max-width: 640px) {
-      .hero { padding: 52px 0 40px; }
-      .pages, .projects { grid-template-columns: 1fr; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .stat .num { font-size: 26px; }
-      .hero .bio { font-size: 14px; }
+      .wrap, .hero-grid { width: min(var(--max), calc(100% - 32px)); }
+      .section { padding: 88px 0; }
+      .section-head { grid-template-columns: auto 1fr; gap: 14px; margin-bottom: 36px; }
+      .sec-no { font-size: 46px; }
+      .sec-note { grid-column: 1 / -1; text-align: left; max-width: none; padding-left: 0; }
+      .hero-title { font-size: clamp(46px, 13.2vw, 66px); margin-top: 20px; }
+      .hero-bio { font-size: 14px; }
+      .hero-role { font-size: 17px; }
+      .hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 10px; margin-top: 32px; }
+      .hero-stat b { font-size: 24px; }
+      .hero-stage { height: 400px; }
+      .stage-phone { width: 160px; }
+      .stage-phone.one { left: 0; top: 9%; }
+      .stage-phone.two { right: 0; top: 15%; }
+      .stage-wide { display: none; }
+      .stage-status { top: 0; font-size: 9px; }
+      .scroll-cue { display: none; }
+      .profile-points { grid-template-columns: 1fr; gap: 10px; }
+      .profile-lead { font-size: 21px; }
+      .timeline { padding-left: 20px; }
+      .phone-wrap { justify-content: flex-start; }
+      .flow-phone { width: min(348px, 88vw); }
+      .float-tag { font-size: 10px; }
+      .tag-a { right: 0; top: 24px; }
+      .tag-b { left: 0; bottom: 48px; }
+      .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 18px; }
+      .frames { gap: 10px; }
+      .frame:nth-child(2) { margin-top: 18px; }
+      .frames-tag { font-size: 9px; padding: 7px 10px; }
+      .method { grid-template-columns: 1fr; gap: 10px; }
+      .method-wrap { margin-top: 60px; }
+      .project-visual { height: 280px; }
+      .p-shot.phone { width: 132px; }
+      .p-shot.phone.wide { width: 150px; }
+      .project-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+      .project-body { padding: 22px 20px 20px; }
+      .fit-grid { grid-template-columns: 1fr; gap: 26px; }
+      .fit-band { padding: 18px; }
+      .book-page { flex-basis: 190px; }
+      .contact { padding-top: 88px; }
+      .contact-card { border-radius: 24px; padding: 32px 22px; }
+      .contact-card .statement { font-size: clamp(36px, 11vw, 54px); }
+      .contact-actions .btn { flex: 1 1 auto; }
+      .footer-inner { flex-direction: column; }
+      .mobile-menu a { font-size: 30px; }
+      .pd-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pd-stage { min-height: 180px; }
+      .project-dialog { width: calc(100vw - 16px); max-height: 94vh; border-radius: 22px; }
+      .pd-shell { height: min(92vh, 900px); grid-template-rows: 38% 1fr; }
+      .pd-media { height: auto; padding: 12px; }
+      .pd-close { right: 10px; top: 10px; }
+      .ai-step { min-height: 62vh; }
+      .ai-step h3 { font-size: 29px; }
+      .ai-frame-foot { font-size: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+      .js [data-reveal] { opacity: 1; transform: none; }
+      .js .hero-title .line > span, .js .hero-role, .js .hero-bio, .js .hero-now, .js .hero-actions, .js .hero-stats, .js .hero-eyebrow { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <div class="eyebrow">PORTFOLIO / 2026.12</div>
-      <h1>张晨</h1>
-      <h2>AI 产品运营作品集</h2>
-      <p class="sub">内容运营 · 用户增长 · 微信公众号 · 抖音短视频 · AI 项目</p>
-      <p class="bio">
-        2028届数据科学与大数据技术本科生。运营学院微信公众号，参与学院抖音短视频剪辑与活动拍摄；有 AI 内容产品、用户分层分析与全栈项目经验，关注 AI 产品、内容增长与用户洞察。
-      </p>
-      <div class="actions">
-        <a class="btn primary" href="assets/portfolio.pdf" target="_blank" rel="noopener">查看 / 下载作品集 PDF</a>
-        <a class="btn ghost" href="https://github.com/as5827" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn ghost" href="mailto:2977843600@qq.com">邮件联系</a>
-      </div>
-      <div class="stats">
-        <div class="stat"><span class="num">19</span><span class="label">公众号推文</span></div>
-        <div class="stat"><span class="num">9</span><span class="label">活动展板</span></div>
-        <div class="stat"><span class="num">14</span><span class="label">人团队</span></div>
-        <div class="stat"><span class="num">8+</span><span class="label">校园活动</span></div>
-        <div class="stat"><span class="num">4</span><span class="label">AI / 数据项目</span></div>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-panel top"></div>
+    <div class="intro-panel bottom"></div>
+    <div class="intro-center">
+      <div class="intro-mark">ZC</div>
+      <div class="intro-name">张晨</div>
+      <div class="intro-line"></div>
+      <div class="intro-tag">内容 × 数据 × AI</div>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="张晨作品集，回到首页">
+        <span class="brand-mark">ZC</span>
+        <span class="brand-name">张晨<span class="brand-sub">PORTFOLIO / 2026</span></span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#about" data-nav="about">关于</a>
+        <a href="#content" data-nav="content">内容</a>
+        <a href="#ai-collab" data-nav="ai-collab">AI 协作</a>
+        <a href="#projects" data-nav="projects">项目</a>
+        <a href="#portfolio" data-nav="portfolio">作品集</a>
+        <a href="#contact" data-nav="contact">联系</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-pdf" href="assets/portfolio.pdf" target="_blank" rel="noopener">作品集 PDF <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="white" id="portfolio">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="num">01</span>
-          <h3>作品集预览</h3>
-          <p>共 4 页 · 点击图片或按钮查看完整 PDF</p>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#about">关于<span>01</span></a>
+    <a href="#content">内容<span>02</span></a>
+    <a href="#ai-collab">AI 协作<span>03</span></a>
+    <a href="#projects">项目<span>04</span></a>
+    <a href="#portfolio">作品集<span>05</span></a>
+    <a href="#contact">联系<span>06</span></a>
+    <div class="mm-foot">张晨 · 数据科学与大数据技术 · 2028 届<br>AI 产品运营 / 内容运营 · 可远程</div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top" aria-label="首页">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-spot" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow"><span class="dot"></span> ZHANG CHEN · PORTFOLIO 2026</p>
+          <h1 class="hero-title">
+            <span class="line"><span>内容有手感，</span></span>
+            <span class="line"><span><em>AI</em> 有章法。</span></span>
+          </h1>
+          <p class="hero-role">张晨 / AI 产品运营 · 内容运营</p>
+          <p class="hero-bio">2028 届数据科学与大数据技术本科生。运营学院微信公众号，参与抖音短视频剪辑与活动拍摄；把 AI 用在内容、产品与用户洞察里——让每个结论都有出处，让每次协作都有结果。</p>
+          <p class="hero-now"><span class="pulse-dot"></span> 正在找 2027 寒假实习 · 可远程 · 2027-01-12 起可到岗</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#ai-collab">看 AI 协作实录 <span class="arr" aria-hidden="true">↓</span></a>
+            <a class="btn ghost" href="assets/portfolio.pdf" target="_blank" rel="noopener">下载作品集 PDF <span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-stats" aria-label="关键数字">
+            <div class="hero-stat"><b data-count="19">19</b><span>公众号推文</span></div>
+            <div class="hero-stat"><b data-count="9">9</b><span>活动展板</span></div>
+            <div class="hero-stat"><b data-count="14">14</b><span>人团队</span></div>
+            <div class="hero-stat"><b data-count="8" data-suffix="+">8+</b><span>校园活动</span></div>
+            <div class="hero-stat"><b data-count="4">4</b><span>AI / 数据项目</span></div>
+          </div>
         </div>
-        <div class="pages">
-          <a class="page" href="assets/portfolio.pdf#page=1" target="_blank" rel="noopener">
-            <img src="assets/page-1.png" alt="作品集封面" loading="lazy">
-            <span class="cap"><strong>封面</strong><span>数据与能力概览</span></span>
-          </a>
-          <a class="page" href="assets/portfolio.pdf#page=2" target="_blank" rel="noopener">
-            <img src="assets/page-2.png" alt="微信公众号运营" loading="lazy">
-            <span class="cap"><strong>01 微信公众号运营</strong><span>19 篇推文 / 9 块展板</span></span>
-          </a>
-          <a class="page" href="assets/portfolio.pdf#page=3" target="_blank" rel="noopener">
-            <img src="assets/page-3.png" alt="抖音短视频与活动拍摄" loading="lazy">
-            <span class="cap"><strong>02 抖音短视频与活动拍摄</strong><span>校园街访 / 活动记录</span></span>
-          </a>
-          <a class="page" href="assets/portfolio.pdf#page=4" target="_blank" rel="noopener">
-            <img src="assets/page-4.png" alt="AI 内容与数据项目" loading="lazy">
-            <span class="cap"><strong>03 AI 内容与数据项目</strong><span>一城一味 / 用户分层 / 低卡</span></span>
-          </a>
+        <div class="hero-stage" aria-label="项目界面预览">
+          <div class="stage-inner" id="stageInner">
+            <div class="stage-orb" aria-hidden="true"></div>
+            <div class="stage-ring" aria-hidden="true"></div>
+            <div class="stage-card stage-phone one">
+              <img src="assets/shots/ycyw-home.webp" alt="一城一味小程序首页" width="760" height="1645">
+              <div class="stage-cap"><span>一城一味 · v0.5</span><span>01</span></div>
+            </div>
+            <div class="stage-card stage-phone two">
+              <img src="assets/shots/dika-plan.webp" alt="低卡轻食 AI 定制套餐页面" width="430" height="932">
+              <div class="stage-cap"><span>低卡轻食 · AI 套餐</span><span>02</span></div>
+            </div>
+            <div class="stage-card stage-wide">
+              <img src="assets/shots/dika-calc.webp" alt="推荐引擎手算核对记录" width="1240" height="560">
+              <div class="stage-cap"><span>AI 协作现场 · 手算核对</span><span>03</span></div>
+            </div>
+            <div class="stage-status"><span class="pulse-dot"></span> AI 协作中 <b>4 个项目</b></div>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#about" aria-label="向下滚动"><span>SCROLL</span><i></i></a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>内容运营</span><i>✦</i><span>微信公众号</span><i>✦</i><span>抖音短视频</span><i>✦</i><span>校园活动</span><i>✦</i><span>用户洞察</span><i>✦</i><span>AI 产品</span><i>✦</i><span>Prompt</span><i>✦</i><span>检索问答</span><i>✦</i><span>引用拒答</span><i>✦</i><span>数据可视化</span><i>✦</i><span>本地优先</span><i>✦</i>
+        </div>
+        <div class="marquee-group">
+          <span>内容运营</span><i>✦</i><span>微信公众号</span><i>✦</i><span>抖音短视频</span><i>✦</i><span>校园活动</span><i>✦</i><span>用户洞察</span><i>✦</i><span>AI 产品</span><i>✦</i><span>Prompt</span><i>✦</i><span>检索问答</span><i>✦</i><span>引用拒答</span><i>✦</i><span>数据可视化</span><i>✦</i><span>本地优先</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <section class="section profile" id="about">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="sec-no">00</span>
+          <div><p class="kicker">ABOUT</p><h2>先认识一下</h2></div>
+          <p class="sec-note">黄淮学院 · 数据科学与大数据技术<br>2028 届 · 大三 · 班级排名 6/59</p>
+        </div>
+        <div class="profile-grid">
+          <aside class="portrait-card" data-reveal>
+            <div class="portrait-img"><img src="assets/shots/portrait.webp" alt="张晨证件照" width="600" height="810" loading="lazy"></div>
+            <div class="portrait-meta">
+              <b>张晨</b>
+              <span>数据科学与大数据技术 · 本科大三<br>AI 产品运营 / 内容运营 · 可远程</span>
+              <div class="mini">
+                <span class="mini-tag">两次校级三好学生</span>
+                <span class="mini-tag">宣传部部长</span>
+              </div>
+            </div>
+          </aside>
+          <div class="profile-main" data-reveal style="--d: .08s">
+            <p class="profile-lead">我是张晨。做过<strong>公众号</strong>、剪过<strong>短视频</strong>、搭过 <strong>AI 问答</strong>和<strong>用户分析</strong>。我更在意的是：内容有没有被看见，AI 有没有真的帮上忙。</p>
+            <div class="profile-points">
+              <div class="point"><b>内容有手感</b><span>选题、写稿、排版、审核，按真实校园场景把信息说清楚。</span></div>
+              <div class="point"><b>AI 有方法</b><span>用 Prompt 拆任务，也知道哪里必须人工核对、留痕和验收。</span></div>
+              <div class="point"><b>数据能落地</b><span>从 500 条模拟用户里找分层，再把结论翻译成内容与运营动作。</span></div>
+            </div>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-date">2025.09 — 2026.06</div>
+                <h4>计算机与人工智能学院学生会 · 宣传部部长</h4>
+                <p>负责学院公众号选题、写稿、排版与审核，累计 19 篇推文、9 块活动展板；统筹 14 人团队完成迎新、反诈教育、养老院志愿服务、健步走等 8+ 场活动的宣传排期与物料审核。</p>
+              </div>
+              <div class="tl-item">
+                <div class="tl-date">2026.01 — 2026.03</div>
+                <h4>河南阔达运输公司 · 运营实习生</h4>
+                <p>整理运输订单与业务资料，录入/核对业务数据，对接司机与客户，使用 Excel 维护运输台账。</p>
+              </div>
+              <div class="tl-item">
+                <div class="tl-date">2024.09 — 2028.06</div>
+                <h4>黄淮学院 · 数据科学与大数据技术（本科）</h4>
+                <p>2025—2026 学年班级排名 6/59；2024—2025、2025—2026 学年两次校级三好学生。</p>
+              </div>
+            </div>
+            <div class="chip-row" aria-label="工具与技能">
+              <span class="chip">公众号排版</span><span class="chip">选题策划</span><span class="chip">剪映 / Premiere</span><span class="chip">Photoshop</span><span class="chip">Canva</span><span class="chip">Excel</span><span class="chip">LLM / Prompt</span><span class="chip">Python / pandas</span><span class="chip">Vue 3 / TypeScript</span><span class="chip">Git</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="projects">
+    <section class="section content" id="content">
       <div class="wrap">
-        <div class="section-head">
-          <span class="num">02</span>
-          <h3>相关项目</h3>
-          <p>源码与 README 见 GitHub</p>
+        <div class="section-head" data-reveal>
+          <span class="sec-no">01</span>
+          <div><p class="kicker">CONTENT</p><h2>内容运营</h2></div>
+          <p class="sec-note">公众号 / 短视频 / 校园活动<br>19 篇推文 · 9 块展板 · 14 人团队 · 8+ 场活动</p>
         </div>
-        <div class="projects">
-          <a class="card" href="https://github.com/as5827/yicheng-yiwei" target="_blank" rel="noopener">
-            <h4>一城一味 · 河南地域文化全栈应用</h4>
-            <p>6 个主包页 + 18 个分包页；以河南地域文化为内容边界，设计检索、引用与拒答机制。</p>
-            <div class="tags"><span class="tag">Vue 3</span><span class="tag">NestJS</span><span class="tag">uni-app</span><span class="tag">AI 问答</span></div>
-            <span class="arrow">查看 GitHub ↗</span>
-          </a>
-          <a class="card" href="https://github.com/as5827/douyin-ecommerce-user-analysis" target="_blank" rel="noopener">
-            <h4>抖音电商用户分层与画像分析</h4>
-            <p>500 条模拟用户、18 个字段；按 RFM 与生命周期分层，输出内容与运营建议。</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">RFM</span><span class="tag">用户洞察</span></div>
-            <span class="arrow">查看 GitHub ↗</span>
-          </a>
-          <a class="card" href="https://github.com/as5827/dika-light-meal-miniprogram" target="_blank" rel="noopener">
-            <h4>低卡轻食点餐系统</h4>
-            <p>一句话点餐与 AI 套餐推荐；Node 服务端零第三方依赖，SSE 思考时间轴，73 项端到端自测。</p>
-            <div class="tags"><span class="tag">Node.js</span><span class="tag">小程序</span><span class="tag">SSE</span><span class="tag">LLM</span></div>
-            <span class="arrow">查看 GitHub ↗</span>
-          </a>
-          <a class="card" href="https://github.com/as5827/mirror-os" target="_blank" rel="noopener">
-            <h4>镜 MirrorOS · 本地优先的决策与复盘系统</h4>
-            <p>AI 结论必须挂真实事件编号；证据链、人工确认、MCDA 风控与本地存储。</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">证据链</span><span class="tag">MCDA</span></div>
-            <span class="arrow">查看 GitHub ↗</span>
-          </a>
+        <div class="content-grid">
+          <div class="phone-wrap" data-reveal>
+            <div class="flow-phone">
+              <div class="phone-shell">
+                <div class="wa-status"><span>9:41</span><span>●●● 5G ▰</span></div>
+                <div class="wa-head"><span class="back" aria-hidden="true">‹</span><span>计算机与人工智能学院</span><span class="more">···</span></div>
+                <article class="wa-article">
+                  <div class="label">公众号推文 / 节选</div>
+                  <h3>返校集结号吹响啦！新学期等你归来～</h3>
+                  <p class="lead">亲爱的同学们：</p>
+                  <p>愉快的假期即将结束，新学期的钟声即将敲响。为确保大家平安、有序返校，顺利开启新学期的学习生活，现将返校相关事宜通知如下：</p>
+                  <p>一、返校时间：五号、六号两天为集中返校时间，请同学们合理规划行程，按时返校。</p>
+                  <p>二、返校准备：请携带身份证、学生证等有效证件；做好健康监测；根据季节变化准备衣物与学习生活用品。</p>
+                  <p>三、途中注意：选择正规交通工具，保管好个人财物；保持手机畅通；提高反诈骗意识，不点击陌生链接，不向陌生账户转账。</p>
+                  <div class="wa-foot">节选自我参与的学院公众号推文 · 完整原文可另附</div>
+                </article>
+              </div>
+              <span class="float-tag tag-a"><b>19</b>篇推文</span>
+              <span class="float-tag tag-b"><b>9</b>块活动展板</span>
+            </div>
+          </div>
+          <div class="content-copy" data-reveal style="--d: .08s">
+            <h3 class="statement">先想清楚“给谁看”，<br>再决定“怎么写”。</h3>
+            <p class="lede">学院的公众号不只是发通知：要把时间、准备、注意事项整理成一眼能执行的信息，也要让活动被看见。</p>
+            <ul class="bullets">
+              <li><strong>负责选题、写稿、排版与审核</strong>，个人累计产出推文 19 篇；制作活动展板 9 块。</li>
+              <li><strong>统筹 14 人团队</strong>，完成迎新、反诈教育、养老院志愿服务、健步走等 8+ 场活动的宣传排期与物料审核。</li>
+              <li>内容类型：校园通知、活动预告 / 回顾、校园服务信息；代表作品《返校集结号吹响啦！新学期等你归来～》。</li>
+            </ul>
+            <div class="flow-label">工作流程</div>
+            <div class="flow" aria-label="内容工作流程">
+              <span>选题策划</span><span>信息收集</span><span>写稿编辑</span><span>排版配图</span><span>审核发布</span><span>反馈复盘</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-band">
+          <div class="frames" data-reveal>
+            <figure class="frame"><img src="assets/shots/video-1.webp" alt="校园街访视频截图：采访者与被访者交流" width="1500" height="844" loading="lazy" data-zoom><figcaption>校园街访 · 帧 01</figcaption></figure>
+            <figure class="frame"><img src="assets/shots/video-2.webp" alt="校园街访视频截图：对黄淮的印象是什么" width="1500" height="844" loading="lazy" data-zoom><figcaption>校园街访 · 帧 02</figcaption></figure>
+            <span class="frames-tag">校园街访 / 视频帧</span>
+          </div>
+          <div class="video-copy" data-reveal style="--d: .1s">
+            <p class="kicker">SHORT VIDEO</p>
+            <h3 class="statement">把校园话题，<br>变成可看、<br>可传播的镜头语言。</h3>
+            <p>参与学院抖音短视频的拍摄、剪辑与发布；使用剪映 / Premiere 完成粗剪、字幕、配乐与包装。</p>
+            <ul class="video-list">
+              <li>校园街访、迎新与活动记录</li>
+              <li>活动拍摄与现场素材整理</li>
+              <li>本页为视频帧截图；完整视频文件可另附</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ai" id="ai-collab">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="sec-no">02</span>
+          <div><p class="kicker">AI COLLABORATION</p><h2>AI 协作实录</h2></div>
+          <p class="sec-note">4 个真实协作现场<br>来自传智杯、问牌牌与 MirrorOS</p>
+        </div>
+        <div class="ai-intro">
+          <div data-reveal>
+            <h3 class="statement">不是把任务丢给 AI，<br>而是和它一起把事做完。</h3>
+          </div>
+          <p class="lede" data-reveal style="--d: .08s">我负责定义问题、设边界、做验收；AI 负责拆解、生成、检查和补位。下面四个场景，都有真实的项目记录或界面截图。</p>
+        </div>
+        <div class="ai-layout">
+          <div class="ai-visual">
+            <div class="ai-sticky">
+              <div class="ai-frame" data-reveal>
+                <div class="ai-frame-bar">
+                  <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ai-frame-title">AI 协作现场</span>
+                  <span class="ai-frame-status"><span class="pulse-dot"></span>LIVE</span>
+                </div>
+                <div class="ai-stage">
+                  <figure class="ai-shot is-active" data-scene="0" style="--bg:url('assets/shots/dika-score.webp')"><img src="assets/shots/dika-score.webp" alt="传智杯评分维度核对记录" loading="lazy"></figure>
+                  <figure class="ai-shot" data-scene="1" style="--bg:url('assets/shots/dika-calc.webp')"><img src="assets/shots/dika-calc.webp" alt="推荐引擎手算核对记录" loading="lazy"></figure>
+                  <figure class="ai-shot" data-scene="2" style="--bg:url('assets/shots/ycyw-offscope.webp')"><img src="assets/shots/ycyw-offscope.webp" alt="问牌牌：有出处的回答与跨省拒答" loading="lazy"></figure>
+                  <figure class="ai-shot" data-scene="3" style="--bg:url('assets/shots/mirror-chat.webp')"><img src="assets/shots/mirror-chat.webp" alt="MirrorOS 对话：结论引用事件编号" loading="lazy"></figure>
+                </div>
+                <div class="ai-frame-foot">
+                  <span class="ai-count"><b id="aiIndex">01</b> / 04</span>
+                  <span class="ai-caption" id="aiCaption">评分维度核对 · 传智杯</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ai-steps">
+            <article class="ai-step is-active" data-scene="0">
+              <p class="scene-kicker">SCENE 01 / 规则</p>
+              <h3>先把规则对齐，<br>再开始动手。</h3>
+              <p>做传智杯之前，先让 AI 查清赛项规则、评分维度和材料要求；哪些必须交、哪些容易丢分，逐条核对。</p>
+              <dl class="roles">
+                <div><dt>AI</dt><dd>检索规则、整理评分维度、列材料清单</dd></div>
+                <div><dt>我</dt><dd>确认赛项与交付物、拆任务、定优先级</dd></div>
+                <div><dt>验收</dt><dd>对照官方要求逐项核验，避免漏交</dd></div>
+              </dl>
+              <div class="scene-evidence"><span>传智杯 AI 创新应用挑战赛</span><span>5 个评分维度</span><span>过程可复现 25%</span></div>
+            </article>
+            <article class="ai-step" data-scene="1">
+              <p class="scene-kicker">SCENE 02 / 计算</p>
+              <h3>算得对，<br>才配叫推荐。</h3>
+              <p>低卡轻食的套餐推荐里，AI 只负责理解需求与润色文案；BMR / TDEE 用公式算，套餐用组合搜索选。我又让 AI 把关键用例手算核对了一遍。</p>
+              <dl class="roles">
+                <div><dt>AI</dt><dd>意图解析、文案润色、协助核对</dd></div>
+                <div><dt>我</dt><dd>定规则、做取舍、跑验证</dd></div>
+                <div><dt>验收</dt><dd>BMR 1310（手算 1310.25）；同参数两次请求菜品 id 一致</dd></div>
+              </dl>
+              <div class="scene-evidence"><span>Mifflin-St Jeor</span><span>组合搜索</span><span>同参数确定性</span></div>
+            </article>
+            <article class="ai-step" data-scene="2">
+              <p class="scene-kicker">SCENE 03 / 边界</p>
+              <h3>能回答，<br>也敢说“资料里没有”。</h3>
+              <p>一城一味的「问牌牌」只答河南的事：答案附依据卡片；资料不够或跨省问题，明确拒答，不硬编。</p>
+              <dl class="roles">
+                <div><dt>AI</dt><dd>检索、组织答案、标注依据</dd></div>
+                <div><dt>我</dt><dd>内容边界、信息架构、视觉呈现</dd></div>
+                <div><dt>验收</dt><dd>ok / low / offscope 三种状态都要有明确界面</dd></div>
+              </dl>
+              <div class="scene-evidence"><span>检索 + 引用</span><span>资料不足拒答</span><span>跨省不对比</span></div>
+            </article>
+            <article class="ai-step" data-scene="3">
+              <p class="scene-kicker">SCENE 04 / 证据</p>
+              <h3>结论必须挂证据，<br>AI 产出只是草稿。</h3>
+              <p>MirrorOS 里，每条结论都要引用真实的事件编号；AI 提炼的内容先进入暂存区，人工确认后才入库。编造的编号会被标红丢弃。</p>
+              <dl class="roles">
+                <div><dt>AI</dt><dd>提炼候选、给方向草稿、辅助分析</dd></div>
+                <div><dt>我</dt><dd>设计铁律、逐条确认、决定用不用</dd></div>
+                <div><dt>验收</dt><dd>逐字引用校验；78 项接口回归测试</dd></div>
+              </dl>
+              <div class="scene-evidence"><span>事件编号引用</span><span>draft → 人工确认</span><span>MCDA + 风控</span></div>
+            </article>
+          </div>
+        </div>
+        <div class="method-wrap">
+          <div class="method-head" data-reveal><h3>我的 AI 协作方法</h3><span>5 个动作</span></div>
+          <ol class="method">
+            <li data-reveal><b>01</b><h4>先定义交付物</h4><p>要什么文件、给谁看、什么格式——先写清楚再开始。</p></li>
+            <li data-reveal style="--d: .05s"><b>02</b><h4>把约束摆上台面</h4><p>内容边界、预算、时限、不能做什么，都写进 Prompt。</p></li>
+            <li data-reveal style="--d: .1s"><b>03</b><h4>让 AI 先给方案</h4><p>不直接要成品，先比较 2—3 种做法，再做取舍。</p></li>
+            <li data-reveal style="--d: .15s"><b>04</b><h4>关键数字手算核对</h4><p>BMR / TDEE、指标口径、引用编号，必须能复核。</p></li>
+            <li data-reveal style="--d: .2s"><b>05</b><h4>留痕、验收、复盘</h4><p>Prompt 与提交对齐；交付前跑测试；失败也记录。</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="sec-no">03</span>
+          <div><p class="kicker">PROJECTS</p><h2>AI 内容与数据项目</h2></div>
+          <p class="sec-note">4 个项目 · 源码与 README 都在 GitHub<br>数据项目已标注模拟数据</p>
+        </div>
+        <div class="project-grid">
+          <article class="project" data-project="ycyw" style="--accent:#ff9a7a">
+            <div class="project-visual v-ycyw">
+              <span class="wm" aria-hidden="true">01</span>
+              <div class="p-shot phone wide p2"><img src="assets/shots/ycyw-ask.webp" alt="一城一味问牌牌界面" loading="lazy"></div>
+              <div class="p-shot phone wide p1"><img src="assets/shots/ycyw-home.webp" alt="一城一味首页" loading="lazy"></div>
+              <div class="ev-chip"><i></i> ai · 检索 / 引用 / 拒答</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span>小程序 · AI 问答</span><b>2026.11—2026.12</b></div>
+              <h3>一城一味 · 河南地域文化小程序</h3>
+              <p class="project-desc">只讲河南的城市文化导览：有出处的问答、三种回答状态、可切换的真接口数据层。</p>
+              <div class="project-metrics">
+                <div class="pm"><b>6</b><span>主包页面</span></div>
+                <div class="pm"><b>18</b><span>分包页面</span></div>
+                <div class="pm"><b>3</b><span>问答状态</span></div>
+                <div class="pm"><b>4</b><span>城市字段</span></div>
+              </div>
+              <div class="project-tags"><span>uni-app</span><span>Vue 3</span><span>TypeScript</span><span>检索问答</span><span>Pinia</span></div>
+              <div class="project-foot">
+                <span class="project-cta">查看项目详情 <i aria-hidden="true">→</i></span>
+                <a class="project-gh" href="https://github.com/as5827/yicheng-yiwei-miniprogram" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </div>
+            <button class="project-hit" type="button" data-open="ycyw" aria-label="查看一城一味项目详情"></button>
+          </article>
+
+          <article class="project" data-project="dika" style="--accent:#7cf5c4">
+            <div class="project-visual v-dika">
+              <span class="wm" aria-hidden="true">02</span>
+              <div class="p-shot phone p2"><img src="assets/shots/dika-plan.webp" alt="低卡轻食 AI 定制套餐" loading="lazy"></div>
+              <div class="p-shot phone p1"><img src="assets/shots/dika-menu.webp" alt="低卡轻食点餐页" loading="lazy"></div>
+              <div class="ev-chip"><i></i> ai · 意图解析 / 规则计算</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span>小程序 · AI 点餐</span><b>2026.10—2026.11</b></div>
+              <h3>低卡轻食点餐系统</h3>
+              <p class="project-desc">一句话点餐、按身体指标配套餐、商家接单与经营看板；AI 只做理解与润色，计算规则化。</p>
+              <div class="project-metrics">
+                <div class="pm"><b>8</b><span>类目</span></div>
+                <div class="pm"><b>28</b><span>菜品 / SKU</span></div>
+                <div class="pm"><b>73</b><span>端到端自测</span></div>
+                <div class="pm"><b>0</b><span>第三方运行时依赖</span></div>
+              </div>
+              <div class="project-tags"><span>Node.js</span><span>微信小程序</span><span>SSE</span><span>LLM</span><span>零依赖</span></div>
+              <div class="project-foot">
+                <span class="project-cta">查看项目详情 <i aria-hidden="true">→</i></span>
+                <a class="project-gh" href="https://github.com/as5827/dika-light-meal-miniprogram" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </div>
+            <button class="project-hit" type="button" data-open="dika" aria-label="查看低卡轻食项目详情"></button>
+          </article>
+
+          <article class="project" data-project="douyin" style="--accent:#b49bff">
+            <div class="project-visual v-douyin">
+              <span class="wm" aria-hidden="true">03</span>
+              <div class="p-shot chart p2"><img src="assets/shots/douyin-lifecycle.webp" alt="抖音电商用户生命周期分布" loading="lazy"></div>
+              <div class="p-shot chart p1"><img src="assets/shots/douyin-segments.webp" alt="抖音电商客户分群分布" loading="lazy"></div>
+              <div class="ev-chip"><i></i> data · 500 条模拟样本</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span>数据分析 · 用户洞察</span><b>2026.06</b></div>
+              <h3>抖音电商用户分层与画像</h3>
+              <p class="project-desc">500 条模拟用户、18 个字段；RFM、生命周期与客户分群，输出内容与运营建议。</p>
+              <div class="project-metrics">
+                <div class="pm"><b>500</b><span>模拟用户</span></div>
+                <div class="pm"><b>18</b><span>字段 / 0 缺失</span></div>
+                <div class="pm"><b>16</b><span>交互图表</span></div>
+                <div class="pm"><b>44.4%</b><span>45+ 用户占比</span></div>
+              </div>
+              <div class="project-tags"><span>Python</span><span>pandas</span><span>Plotly</span><span>RFM</span><span>用户画像</span></div>
+              <div class="project-foot">
+                <span class="project-cta">查看项目详情 <i aria-hidden="true">→</i></span>
+                <a class="project-gh" href="https://github.com/as5827/douyin-ecommerce-user-analysis" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </div>
+            <button class="project-hit" type="button" data-open="douyin" aria-label="查看抖音电商用户分析项目详情"></button>
+          </article>
+
+          <article class="project" data-project="mirror" style="--accent:#7aa2ff">
+            <div class="project-visual v-mirror">
+              <span class="wm" aria-hidden="true">04</span>
+              <div class="p-shot chat p1"><img src="assets/shots/mirror-chat.webp" alt="MirrorOS 对话界面" loading="lazy"></div>
+              <div class="p-shot chat p2"><img src="assets/shots/mirror-decision.webp" alt="MirrorOS MCDA 决策详情" loading="lazy"></div>
+              <div class="ev-chip"><i></i> local · 证据链 / 人工确认</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span>本地优先 · AI 决策</span><b>2026.11</b></div>
+              <h3>镜 MirrorOS</h3>
+              <p class="project-desc">每条结论必须挂真实事件编号；AI 只负责提议，人工确认后才入库。</p>
+              <div class="project-metrics">
+                <div class="pm"><b>0</b><span>第三方依赖</span></div>
+                <div class="pm"><b>37</b><span>知识条目</span></div>
+                <div class="pm"><b>9</b><span>风控规则</span></div>
+                <div class="pm"><b>78</b><span>接口回归测试</span></div>
+              </div>
+              <div class="project-tags"><span>Python</span><span>SQLite</span><span>证据链</span><span>MCDA</span><span>本地优先</span></div>
+              <div class="project-foot">
+                <span class="project-cta">查看项目详情 <i aria-hidden="true">→</i></span>
+                <a class="project-gh" href="https://github.com/as5827/mirror-os" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </div>
+            <button class="project-hit" type="button" data-open="mirror" aria-label="查看 MirrorOS 项目详情"></button>
+          </article>
+        </div>
+        <div class="more-line">
+          <span>更多实验：蓝色粒子圣诞树、数据可视化练习等，见 GitHub。</span>
+          <a href="https://github.com/as5827" target="_blank" rel="noopener">github.com/as5827 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fit" id="fit">
+      <div class="wrap">
+        <div class="fit-head" data-reveal>
+          <p class="kicker">FIT</p>
+          <h2 class="statement">如果一起工作，<br><span class="grad-text">我能带来什么。</span></h2>
+          <p class="lede">对应 AI 产品运营 / 内容运营岗位，我能马上接上的四件事。</p>
+        </div>
+        <div class="fit-grid">
+          <div class="fit-card" data-reveal><span class="n">01 / CONTENT</span><h3>内容生产</h3><p>公众号 19 篇、活动展板 9 块；能写、能排、能审；参与抖音短视频拍摄、剪辑与活动记录。</p></div>
+          <div class="fit-card" data-reveal style="--d: .05s"><span class="n">02 / GROWTH</span><h3>校园增长</h3><p>统筹 14 人团队、8+ 场活动；从宣传排期、物料审核到现场执行，能把校园推广跑起来。</p></div>
+          <div class="fit-card" data-reveal style="--d: .1s"><span class="n">03 / INSIGHT</span><h3>用户洞察</h3><p>500 条模拟用户分层；用 RFM 与生命周期视角，把数据变成内容与运营建议。</p></div>
+          <div class="fit-card" data-reveal style="--d: .15s"><span class="n">04 / AI</span><h3>AI 工具</h3><p>检索问答、AI 点餐、证据链；会用 Prompt 拆任务，也知道哪里必须人工核对。</p></div>
+        </div>
+        <div class="fit-band" data-reveal>
+          <span class="pulse-dot"></span>
+          <b>可远程 · 每周 5 天 · 实习 3 个月以上 · 2027-01-12 起可到岗</b>
+          <span class="spacer"></span>
+          <a href="mailto:2977843600@qq.com">聊聊 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section book" id="portfolio">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="sec-no">04</span>
+          <div><p class="kicker">PORTFOLIO PDF</p><h2>完整作品集</h2></div>
+          <p class="sec-note">4 页 · 可下载 / 可打印<br>与本页同源，但更适合随简历一起发</p>
+        </div>
+        <div class="book-layout">
+          <div class="book-copy" data-reveal>
+            <h3 class="statement">把做过的事，<br><span class="grad-text">整理成一册。</span></h3>
+            <p>从公众号、短视频到 AI 协作与项目，一页页看清做过什么、怎么做的、结果是什么。</p>
+            <div class="book-actions">
+              <a class="btn primary" href="assets/portfolio.pdf" target="_blank" rel="noopener">打开作品集 PDF <span class="arr" aria-hidden="true">↗</span></a>
+              <a class="btn ghost" href="assets/resume.pdf" target="_blank" rel="noopener">下载简历 PDF</a>
+            </div>
+            <p class="book-note">2026.12 版 · 数据项目已标注模拟数据<br>也可直接投递本页链接：as5827.github.io/portfolio</p>
+          </div>
+          <div class="book-stage" aria-label="作品集 PDF 页面预览">
+            <a class="book-page" href="assets/portfolio.pdf#page=1" target="_blank" rel="noopener" data-reveal><img src="assets/page-1.webp" alt="作品集封面" loading="lazy"><span class="bp-label">01 / 封面</span></a>
+            <a class="book-page" href="assets/portfolio.pdf#page=2" target="_blank" rel="noopener" data-reveal style="--d:.05s"><img src="assets/page-2.webp" alt="作品集内容运营页" loading="lazy"><span class="bp-label">02 / 内容运营</span></a>
+            <a class="book-page" href="assets/portfolio.pdf#page=3" target="_blank" rel="noopener" data-reveal style="--d:.1s"><img src="assets/page-3.webp" alt="作品集 AI 协作页" loading="lazy"><span class="bp-label">03 / AI 协作</span></a>
+            <a class="book-page" href="assets/portfolio.pdf#page=4" target="_blank" rel="noopener" data-reveal style="--d:.15s"><img src="assets/page-4.webp" alt="作品集 AI 项目页" loading="lazy"><span class="bp-label">04 / AI 项目</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div class="contact-card" data-reveal>
+          <p class="kicker">CONTACT</p>
+          <h2 class="statement">一起把内容做出声量，<br><span class="grad-text">把 AI 用出结果。</span></h2>
+          <p>我在找 AI 产品运营 / 内容运营的实习机会。如果你也在做内容、产品，或者想试试 AI 能怎么帮上忙，欢迎直接找我。</p>
+          <div class="contact-actions">
+            <a class="btn primary" href="mailto:2977843600@qq.com">邮件联系 <span class="arr" aria-hidden="true">↗</span></a>
+            <button class="btn ghost" type="button" data-copy-email>复制邮箱</button>
+            <a class="btn ghost" href="https://github.com/as5827" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+          <div class="contact-info">
+            <a href="tel:19711060673">19711060673</a>
+            <a href="mailto:2977843600@qq.com">2977843600@qq.com</a>
+            <a href="https://github.com/as5827" target="_blank" rel="noopener">github.com/as5827</a>
+          </div>
+          <p class="contact-avail">可远程 · 每周 5 天 · 实习 3 个月以上 · 2027-01-12 起可到岗 · 目标岗位：AI 产品运营 / 内容运营</p>
         </div>
       </div>
     </section>
   </main>
 
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <div>
-        <h3>联系我</h3>
-        <p>求职方向：AI 产品运营 / 内容运营 / 用户增长。可远程或线下，2027-01-12 起可到岗，可实习 3-6 个月。</p>
-      </div>
-      <div class="links">
-        <a href="tel:19711060673">19711060673</a>
-        <a href="mailto:2977843600@qq.com">2977843600@qq.com</a>
-        <a href="https://github.com/as5827" target="_blank" rel="noopener">github.com/as5827</a>
-        <span class="muted">作品集内容来自本人真实校园宣传与项目材料</span>
-      </div>
-    </div>
-  </section>
-
   <footer>
-    张晨 · AI 产品运营作品集 · 2026.12 · 数据项目已标注模拟数据
+    <div class="wrap footer-inner">
+      <span>张晨 · AI 产品运营作品集 · 2026.12</span>
+      <span class="ai-note">这页同样是一次 AI 协作：我定方向与内容，AI 负责实现，逐版验收。</span>
+      <span>数据项目已标注模拟数据</span>
+    </div>
   </footer>
+
+  <dialog class="project-dialog" id="projectDialog" aria-labelledby="pdTitle">
+    <div class="pd-shell">
+      <div class="pd-media">
+        <div class="pd-stage" id="pdStage"><img id="pdImage" alt=""></div>
+        <div class="pd-thumbs" id="pdThumbs"></div>
+      </div>
+      <div class="pd-info">
+        <p class="pd-kicker" id="pdKicker"></p>
+        <h3 id="pdTitle"></h3>
+        <p class="pd-role" id="pdRole"></p>
+        <p class="pd-summary" id="pdSummary"></p>
+        <ul class="pd-highlights" id="pdHighlights"></ul>
+        <div class="pd-metrics" id="pdMetrics"></div>
+        <div class="pd-tags" id="pdTags"></div>
+        <div class="pd-links" id="pdLinks"></div>
+        <p class="pd-note" id="pdNote"></p>
+      </div>
+      <button class="pd-close" type="button" aria-label="关闭项目详情">×</button>
+    </div>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-label="图片预览">
+    <img id="lightboxImg" alt="">
+    <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <style>
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+      .hero-title .line > span { transform: none !important; }
+      .hero-role, .hero-bio, .hero-now, .hero-actions, .hero-stats, .hero-eyebrow { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var docEl = document.documentElement;
+      var body = document.body;
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---------------- intro ---------------- */
+      var intro = document.getElementById("intro");
+      function dismissIntro() {
+        if (!intro) return;
+        intro.classList.add("is-done");
+        docEl.classList.remove("intro-lock");
+        setTimeout(function () { if (intro && intro.parentNode) intro.parentNode.removeChild(intro); }, 950);
+      }
+      var introSeen = false;
+      try { introSeen = sessionStorage.getItem("zc-intro-seen") === "1"; } catch (e) {}
+      if (reduceMotion || introSeen) {
+        if (intro) intro.parentNode.removeChild(intro);
+        body.classList.add("ready");
+      } else {
+        docEl.classList.add("intro-lock");
+        window.setTimeout(function () {
+          body.classList.add("ready");
+          dismissIntro();
+          try { sessionStorage.setItem("zc-intro-seen", "1"); } catch (e) {}
+        }, 1150);
+      }
+
+      /* ---------------- progress + nav + active link ---------------- */
+      var progressBar = document.getElementById("progressBar");
+      var nav = document.getElementById("nav");
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[data-nav]"));
+      var sections = Array.prototype.slice.call(document.querySelectorAll("main section[id]"));
+      var ticking = false;
+      function onScroll() {
+        var scrollTop = window.pageYOffset || docEl.scrollTop || 0;
+        var max = Math.max(1, docEl.scrollHeight - window.innerHeight);
+        if (progressBar) progressBar.style.width = Math.min(100, (scrollTop / max) * 100) + "%";
+        if (nav) nav.classList.toggle("scrolled", scrollTop > 24);
+        var current = "";
+        sections.forEach(function (sec) {
+          if (sec.offsetTop - 100 <= scrollTop) current = sec.id;
+        });
+        navLinks.forEach(function (a) {
+          a.classList.toggle("active", a.getAttribute("data-nav") === current);
+        });
+      }
+      function requestScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () { onScroll(); ticking = false; });
+      }
+      window.addEventListener("scroll", requestScroll, { passive: true });
+      window.addEventListener("resize", requestScroll);
+      onScroll();
+
+      /* ---------------- mobile menu ---------------- */
+      var menuToggle = document.getElementById("menuToggle");
+      var mobileMenu = document.getElementById("mobileMenu");
+      function setMenu(open) {
+        if (!menuToggle || !mobileMenu) return;
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "关闭导航" : "打开导航");
+        mobileMenu.classList.toggle("open", open);
+        mobileMenu.setAttribute("aria-hidden", String(!open));
+        docEl.classList.toggle("menu-open", open);
+      }
+      if (menuToggle) {
+        menuToggle.addEventListener("click", function () {
+          setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
+        });
+      }
+      if (mobileMenu) {
+        mobileMenu.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () { setMenu(false); });
+        });
+      }
+
+      /* ---------------- reveal ---------------- */
+      var revealEls = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
+      if ("IntersectionObserver" in window && !reduceMotion) {
+        var revealIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              revealIO.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+        revealEls.forEach(function (el) { revealIO.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add("in"); });
+      }
+
+      /* ---------------- counters ---------------- */
+      function runCounter(el) {
+        var target = parseFloat(el.getAttribute("data-count"));
+        var suffix = el.getAttribute("data-suffix") || "";
+        if (isNaN(target)) return;
+        if (reduceMotion) { el.textContent = target + suffix; return; }
+        var start = null;
+        var dur = 1300;
+        function tick(now) {
+          if (!start) start = now;
+          var p = Math.min(1, (now - start) / dur);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+      var counters = Array.prototype.slice.call(document.querySelectorAll("[data-count]"));
+      if ("IntersectionObserver" in window) {
+        var counterIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              runCounter(entry.target);
+              counterIO.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.6 });
+        counters.forEach(function (el) { counterIO.observe(el); });
+      } else {
+        counters.forEach(runCounter);
+      }
+
+      /* ---------------- hero pointer light + stage ---------------- */
+      var hero = document.querySelector(".hero");
+      var stageInner = document.getElementById("stageInner");
+      if (hero && !reduceMotion) {
+        hero.addEventListener("pointermove", function (e) {
+          var r = hero.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width;
+          var y = (e.clientY - r.top) / r.height;
+          hero.style.setProperty("--mx", (x * 100).toFixed(2) + "%");
+          hero.style.setProperty("--my", (y * 100).toFixed(2) + "%");
+          if (stageInner) {
+            stageInner.style.transform = "translate3d(" + ((x - 0.5) * 14).toFixed(1) + "px," + ((y - 0.5) * 10).toFixed(1) + "px,0)";
+          }
+        });
+        hero.addEventListener("pointerleave", function () {
+          if (stageInner) stageInner.style.transform = "";
+        });
+      }
+
+      /* ---------------- AI scrollytelling ---------------- */
+      var aiSteps = Array.prototype.slice.call(document.querySelectorAll(".ai-step"));
+      var aiShots = Array.prototype.slice.call(document.querySelectorAll(".ai-shot"));
+      var aiIndex = document.getElementById("aiIndex");
+      var aiCaption = document.getElementById("aiCaption");
+      var aiStage = document.querySelector(".ai-stage");
+      var aiCaptions = [
+        "评分维度核对 · 传智杯",
+        "把手算结果和引擎结果对齐",
+        "同一个屏里：有出处的回答，和不跨省的拒绝",
+        "AI 的回复必须能指回记录里的原话"
+      ];
+      var currentScene = -1;
+      function setScene(index) {
+        if (index === currentScene) return;
+        currentScene = index;
+        aiSteps.forEach(function (step) {
+          step.classList.toggle("is-active", parseInt(step.getAttribute("data-scene"), 10) === index);
+        });
+        aiShots.forEach(function (shot) {
+          shot.classList.toggle("is-active", parseInt(shot.getAttribute("data-scene"), 10) === index);
+        });
+        if (aiIndex) aiIndex.textContent = ("0" + (index + 1)).slice(-2);
+        if (aiCaption) aiCaption.textContent = aiCaptions[index] || "";
+        if (aiStage) aiStage.classList.toggle("is-tall", index >= 2);
+      }
+      function updateScene() {
+        if (!aiSteps.length) return;
+        var mid = window.innerHeight * 0.52;
+        var best = 0;
+        var bestDist = Infinity;
+        aiSteps.forEach(function (step) {
+          var r = step.getBoundingClientRect();
+          var d = Math.abs(r.top + r.height / 2 - mid);
+          if (d < bestDist) { bestDist = d; best = parseInt(step.getAttribute("data-scene"), 10) || 0; }
+        });
+        setScene(best);
+      }
+      var sceneTick = false;
+      function requestScene() {
+        if (sceneTick) return;
+        sceneTick = true;
+        requestAnimationFrame(function () { updateScene(); sceneTick = false; });
+      }
+      window.addEventListener("scroll", requestScene, { passive: true });
+      window.addEventListener("resize", requestScene);
+      updateScene();
+
+      /* ---------------- project data + modal ---------------- */
+      var PROJECTS = {
+        ycyw: {
+          kicker: "小程序 · AI 问答 · 2026.11—2026.12",
+          title: "一城一味 · 河南地域文化小程序",
+          role: "角色：内容结构 / 视觉设计 / 前端实现",
+          summary: "只讲河南的城市文化导览小程序。uni-app（Vue 3 + TypeScript）一套代码，可编译到微信小程序、支付宝小程序和 H5；内容边界、城市上下文和问答三态都落在具体逻辑里。",
+          highlights: [
+            "设计 6 个主包页面 + 18 个分包页面；自绘图标与插画，统一设计令牌。",
+            "问答三态：ok / low / offscope；答案附「依据 N 条」来源卡片，资料不足或跨省问题明确拒答。",
+            "城市上下文拆成 location / recommended / current / source 四个字段与四条规则，解决“定位郑州、手动切驻马店、刷新又跳回”的问题。",
+            "数据层通过一个开关切换真实后端；v0.5 加入好友申请、单聊 / 群聊、未读角标与消息分页。"
+          ],
+          metrics: [["6", "主包页面"], ["18", "分包页面"], ["3", "问答状态"], ["4", "城市字段"]],
+          tags: ["uni-app", "Vue 3", "TypeScript", "Pinia", "检索问答"],
+          images: [
+            ["assets/shots/ycyw-home.webp", "首页 · 发现"],
+            ["assets/shots/ycyw-ask.webp", "问牌牌 · 有出处的回答"],
+            ["assets/shots/ycyw-city.webp", "城市导览"],
+            ["assets/shots/ycyw-about.webp", "关于 · 内容说明"]
+          ],
+          links: [
+            ["GitHub · 小程序版 ↗", "https://github.com/as5827/yicheng-yiwei-miniprogram"],
+            ["GitHub · Web 全栈版 ↗", "https://github.com/as5827/yicheng-yiwei"]
+          ],
+          note: "v0.5 视觉刷新与问答截图来自项目当前版本；内容仅限河南，资料不足或跨省问题明确拒答。"
+        },
+        dika: {
+          kicker: "小程序 · AI 点餐 · 2026.10—2026.11",
+          title: "低卡轻食点餐系统",
+          role: "角色：产品设计 / 全栈开发 · 传智杯参赛作品",
+          summary: "围绕校园周边轻食店的微信群接龙，做一套顾客点餐 + 商家接单 + 经营看板的系统；Node 服务端零第三方运行时依赖，直接跑。",
+          highlights: [
+            "一句话点餐：自然语言 → 结构化条件（热量 / 蛋白 / 价格 / 素食 / 忌口）→ 本地筛选；解析失败走正则兜底，筛不到会明说放宽了什么。",
+            "AI 定制套餐：Mifflin-St Jeor 算 BMR → TDEE → 目标热量，在 28 道菜里做组合搜索；模型只负责理解和润色。",
+            "SSE 思考时间轴 + 点餐搭档；73 项端到端自测，CI 跑语法、类型与接口冒烟。",
+            "边界：代码已本地跑通，尚未公网上线；小程序主体、餐饮类目、支付与备案资质未办理。"
+          ],
+          metrics: [["8", "类目"], ["28", "菜品 / SKU"], ["73", "端到端自测"], ["0", "第三方运行时依赖"]],
+          tags: ["Node.js", "微信小程序", "SSE", "LLM", "零依赖"],
+          images: [
+            ["assets/shots/dika-menu.webp", "顾客端 · 点餐页"],
+            ["assets/shots/dika-plan.webp", "AI 定制减脂套餐"],
+            ["assets/shots/dika-admin.webp", "商家后台 · 订单"],
+            ["assets/shots/dika-tracking.webp", "订单跟踪"]
+          ],
+          links: [["GitHub ↗", "https://github.com/as5827/dika-light-meal-miniprogram"]],
+          note: "界面截图为演示数据，不含真实顾客信息；项目为传智杯参赛作品，已本地跑通，尚未公网上线。"
+        },
+        douyin: {
+          kicker: "数据分析 · 用户洞察 · 2026.06",
+          title: "抖音电商用户分层与画像",
+          role: "角色：数据分析 / 用户分层 · 课程项目",
+          summary: "用 500 条模拟电商用户样本，完成从数据生成、清洗、RFM 分层、用户画像到交互式图表的可复现分析。",
+          highlights: [
+            "500 条模拟样本、18 个字段、0 缺失；固定随机种子 42，生成脚本、CSV 与摘要数字三者可复现。",
+            "45+ 占 44.4%、流失用户 64.4%、重要挽留 26.2%；RFM 均值 8.96，RFM 与累计消费相关系数 0.529。",
+            "README 含 7 张关键图表，仓库另有 16 张交互图表；输出高 / 中 / 低价值用户的内容与运营建议。",
+            "方法口径写清楚：R / F / M 为什么反向、为什么用 qcut、分群与生命周期规则是什么。"
+          ],
+          metrics: [["500", "模拟用户"], ["18", "字段 / 0 缺失"], ["16", "交互图表"], ["44.4%", "45+ 用户占比"]],
+          tags: ["Python", "pandas", "Plotly", "RFM", "用户画像"],
+          images: [
+            ["assets/shots/douyin-segments.webp", "客户分群分布"],
+            ["assets/shots/douyin-lifecycle.webp", "生命周期分布"],
+            ["assets/shots/douyin-age.webp", "年龄分布"],
+            ["assets/shots/douyin-frequency.webp", "购买频率与消费"]
+          ],
+          links: [["GitHub ↗", "https://github.com/as5827/douyin-ecommerce-user-analysis"]],
+          note: "模拟数据，不代表真实抖音用户；仓库以 data/user_tags.csv 与 docs/ 方法口径为准。"
+        },
+        mirror: {
+          kicker: "本地优先 · AI 决策 · 2026.11",
+          title: "镜 MirrorOS",
+          role: "角色：产品设计 / 独立开发",
+          summary: "跑在自己电脑上的个人决策与复盘系统：记录言行 → 反推性格 → 辅助决策 → 强制风控 → 找到该深挖的方向。纯本地、零第三方依赖（Python 标准库 + SQLite）。",
+          highlights: [
+            "每条结论必须挂真实事件编号；AI 编造的编号会被标红丢弃。",
+            "AI 产出先落草稿 / 候选区，人工确认后才入库；MCDA 加权、悲观、后悔值三套算法 + ±20% 敏感性分析。",
+            "9 条风控规则、37 条知识库；78 项接口回归测试与 23 项部署验收。",
+            "默认温和语气，对事不对人；联网文献只作背景，不构成诊断。"
+          ],
+          metrics: [["0", "第三方依赖"], ["37", "知识条目"], ["9", "风控规则"], ["78", "接口回归测试"]],
+          tags: ["Python", "SQLite", "证据链", "MCDA", "本地优先"],
+          images: [
+            ["assets/shots/mirror-decision.webp", "MCDA 决策详情"],
+            ["assets/shots/mirror-chat.webp", "对话 · 带编号的结论"]
+          ],
+          links: [["GitHub ↗", "https://github.com/as5827/mirror-os"]],
+          note: "产品定位是个人自用工具，不是心理治疗或医疗建议；截图来自真实运行界面。"
+        }
+      };
+
+      var projectDialog = document.getElementById("projectDialog");
+      var pdStage = document.getElementById("pdStage");
+      var pdImage = document.getElementById("pdImage");
+      var pdThumbs = document.getElementById("pdThumbs");
+      var pdKicker = document.getElementById("pdKicker");
+      var pdTitle = document.getElementById("pdTitle");
+      var pdRole = document.getElementById("pdRole");
+      var pdSummary = document.getElementById("pdSummary");
+      var pdHighlights = document.getElementById("pdHighlights");
+      var pdMetrics = document.getElementById("pdMetrics");
+      var pdTags = document.getElementById("pdTags");
+      var pdLinks = document.getElementById("pdLinks");
+      var pdNote = document.getElementById("pdNote");
+      var activeProject = null;
+      var activeImageIndex = 0;
+
+      function showProjectImage(index) {
+        if (!activeProject) return;
+        var images = PROJECTS[activeProject].images;
+        if (!images || !images[index]) return;
+        activeImageIndex = index;
+        if (!pdStage || !pdImage) return;
+        pdStage.classList.add("is-switching");
+        window.setTimeout(function () {
+          pdImage.src = images[index][0];
+          pdImage.alt = images[index][1];
+          pdImage.onload = function () {
+            pdStage.classList.remove("is-switching");
+            pdImage.onload = null;
+          };
+          if (pdImage.complete) pdStage.classList.remove("is-switching");
+        }, 140);
+        pdThumbs.querySelectorAll(".pd-thumb").forEach(function (btn, i) {
+          btn.classList.toggle("active", i === index);
+        });
+      }
+
+      function openProject(id) {
+        var p = PROJECTS[id];
+        if (!p || !projectDialog) return;
+        activeProject = id;
+        activeImageIndex = 0;
+        if (pdKicker) pdKicker.textContent = p.kicker;
+        if (pdTitle) pdTitle.textContent = p.title;
+        if (pdRole) pdRole.textContent = p.role;
+        if (pdSummary) pdSummary.textContent = p.summary;
+        if (pdNote) pdNote.textContent = p.note;
+        if (pdHighlights) {
+          pdHighlights.innerHTML = "";
+          p.highlights.forEach(function (text) {
+            var li = document.createElement("li");
+            li.textContent = text;
+            pdHighlights.appendChild(li);
+          });
+        }
+        if (pdMetrics) {
+          pdMetrics.innerHTML = "";
+          p.metrics.forEach(function (metric) {
+            var div = document.createElement("div");
+            div.className = "pm";
+            var b = document.createElement("b");
+            var s = document.createElement("span");
+            b.textContent = metric[0];
+            s.textContent = metric[1];
+            div.appendChild(b);
+            div.appendChild(s);
+            pdMetrics.appendChild(div);
+          });
+        }
+        if (pdTags) {
+          pdTags.innerHTML = "";
+          p.tags.forEach(function (tag) {
+            var span = document.createElement("span");
+            span.textContent = tag;
+            pdTags.appendChild(span);
+          });
+        }
+        if (pdLinks) {
+          pdLinks.innerHTML = "";
+          p.links.forEach(function (link) {
+            var a = document.createElement("a");
+            a.href = link[1];
+            a.target = "_blank";
+            a.rel = "noopener";
+            a.textContent = link[0];
+            pdLinks.appendChild(a);
+          });
+        }
+        if (pdThumbs) {
+          pdThumbs.innerHTML = "";
+          p.images.forEach(function (image, index) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "pd-thumb" + (index === 0 ? " active" : "");
+            btn.setAttribute("aria-label", "查看图片：" + image[1]);
+            var img = document.createElement("img");
+            img.src = image[0];
+            img.alt = image[1];
+            img.loading = "lazy";
+            btn.appendChild(img);
+            btn.addEventListener("click", function () { showProjectImage(index); });
+            pdThumbs.appendChild(btn);
+          });
+        }
+        if (pdImage) {
+          pdImage.style.opacity = "1";
+          pdImage.src = p.images[0][0];
+          pdImage.alt = p.images[0][1];
+        }
+        if (pdStage) pdStage.classList.remove("is-switching");
+        if (!projectDialog.open) {
+          if (typeof projectDialog.showModal === "function") projectDialog.showModal();
+          else projectDialog.setAttribute("open", "");
+          docEl.classList.add("modal-open");
+        }
+      }
+
+      function closeProject() {
+        if (!projectDialog || !projectDialog.open) return;
+        projectDialog.classList.remove("closing");
+        projectDialog.classList.add("closing");
+        window.setTimeout(function () {
+          projectDialog.classList.remove("closing");
+          if (typeof projectDialog.close === "function") projectDialog.close();
+          else projectDialog.removeAttribute("open");
+          docEl.classList.remove("modal-open");
+        }, 220);
+      }
+
+      if (projectDialog) {
+        projectDialog.addEventListener("click", function (e) {
+          if (e.target === projectDialog) closeProject();
+        });
+        var pdClose = projectDialog.querySelector(".pd-close");
+        if (pdClose) pdClose.addEventListener("click", closeProject);
+        projectDialog.addEventListener("cancel", function (e) {
+          e.preventDefault();
+          closeProject();
+        });
+        projectDialog.addEventListener("close", function () {
+          docEl.classList.remove("modal-open");
+        });
+      }
+      document.querySelectorAll("[data-open]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openProject(btn.getAttribute("data-open"));
+        });
+      });
+
+      /* ---------------- lightbox ---------------- */
+      var lightbox = document.getElementById("lightbox");
+      var lightboxImg = document.getElementById("lightboxImg");
+      document.querySelectorAll("[data-zoom]").forEach(function (img) {
+        img.addEventListener("click", function () {
+          if (!lightbox || !lightboxImg) return;
+          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.alt = img.alt || "";
+          if (typeof lightbox.showModal === "function") lightbox.showModal();
+          else lightbox.setAttribute("open", "");
+          docEl.classList.add("modal-open");
+        });
+      });
+      if (lightbox) {
+        lightbox.addEventListener("click", function (e) {
+          if (e.target === lightbox || e.target.classList.contains("lightbox-close")) {
+            if (typeof lightbox.close === "function") lightbox.close();
+            else lightbox.removeAttribute("open");
+            docEl.classList.remove("modal-open");
+          }
+        });
+        lightbox.addEventListener("close", function () { docEl.classList.remove("modal-open"); });
+      }
+
+      /* ---------------- copy email + toast ---------------- */
+      var toast = document.getElementById("toast");
+      var toastTimer = null;
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add("show");
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () { toast.classList.remove("show"); }, 2200);
+      }
+      document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var email = "2977843600@qq.com";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              showToast("邮箱已复制：" + email);
+            }).catch(function () {
+              showToast("复制失败，请手动复制：" + email);
+            });
+          } else {
+            showToast("邮箱：" + email);
+          }
+        });
+      });
+
+      /* ---------------- keyboard: Escape closes mobile menu ---------------- */
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (mobileMenu && mobileMenu.classList.contains("open")) setMenu(false);
+          if (projectDialog && projectDialog.open) closeProject();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

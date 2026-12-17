@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <style>
+    @font-face {
+      font-family: "ZCSerif";
+      src: url("assets/fonts/zc-serif.woff2") format("woff2");
+      font-weight: 900;
+      font-style: normal;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #070a11; }
+    body { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; color: #f2f5fa; -webkit-font-smoothing: antialiased; }
+    .og {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background:
+        radial-gradient(60% 70% at 88% 5%, rgba(122, 162, 255, 0.3), transparent 65%),
+        radial-gradient(45% 55% at 90% 90%, rgba(255, 144, 118, 0.18), transparent 70%),
+        radial-gradient(40% 40% at 5% 90%, rgba(124, 245, 208, 0.1), transparent 70%),
+        #070a11;
+    }
+    .og::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 68px 68px;
+      mask-image: radial-gradient(80% 80% at 50% 40%, #000, transparent 85%);
+      -webkit-mask-image: radial-gradient(80% 80% at 50% 40%, #000, transparent 85%);
+    }
+    .og > * { position: relative; }
+    .top { position: absolute; left: 58px; right: 58px; top: 38px; display: flex; justify-content: space-between; align-items: center; color: rgba(255, 255, 255, 0.6); font-family: Consolas, monospace; font-size: 13px; letter-spacing: 0.1em; border-bottom: 1px solid rgba(255, 255, 255, 0.14); padding-bottom: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; }
+    .mark { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, #7cf5d0, #7aa2ff); color: #04110c; font-family: "ZCSerif", serif; font-weight: 900; font-size: 13px; }
+    .copy { position: absolute; left: 58px; top: 150px; width: 700px; }
+    .eye { display: flex; align-items: center; gap: 9px; font-family: Consolas, monospace; font-size: 12px; letter-spacing: 0.2em; color: #93a1ba; }
+    .eye i { width: 7px; height: 7px; border-radius: 50%; background: #7cf5d0; box-shadow: 0 0 0 5px rgba(124, 245, 208, 0.12); }
+    h1 { margin: 26px 0 16px; font-family: "ZCSerif", serif; font-weight: 900; font-size: 86px; line-height: 1.0; letter-spacing: -0.02em; }
+    h1 em { font-style: normal; background: linear-gradient(100deg, #7cf5d0, #8fd0ff 55%, #b49bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .role { font-size: 24px; color: #dfe7f4; font-weight: 600; letter-spacing: 0.02em; }
+    .stats { display: flex; gap: 34px; margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+    .stats b { display: block; font-size: 32px; line-height: 1; font-weight: 750; }
+    .stats span { display: block; margin-top: 7px; font-size: 12px; color: #8f9bb2; }
+    .visual { position: absolute; right: 24px; top: 120px; width: 390px; height: 520px; }
+    .glow { position: absolute; left: 50%; top: 50%; width: 280px; height: 280px; transform: translate(-50%, -50%); border-radius: 50%; background: conic-gradient(from 20deg, rgba(124, 245, 208, 0.34), rgba(122, 162, 255, 0.42), rgba(180, 155, 255, 0.28), rgba(255, 144, 118, 0.26), rgba(124, 245, 208, 0.34)); filter: blur(46px); }
+    .card { position: absolute; width: 168px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.2); background: #0b0f18; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55); }
+    .card img { display: block; width: 100%; height: auto; }
+    .a { left: 0; top: 20px; rotate: -6deg; }
+    .b { right: 0; top: 80px; rotate: 5deg; }
+    .tag { position: absolute; left: 50%; top: 0; transform: translateX(-50%); padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(124, 245, 208, 0.35); background: rgba(7, 10, 17, 0.8); font-family: Consolas, monospace; font-size: 11px; color: #dff6ef; white-space: nowrap; }
+    .url { position: absolute; left: 58px; bottom: 34px; font-family: Consolas, monospace; font-size: 13px; color: #7cf5d0; letter-spacing: 0.04em; }
+  </style>
+</head>
+<body>
+  <div class="og">
+    <div class="top"><span class="brand"><span class="mark">ZC</span> 张晨 / PORTFOLIO 2026</span><span>AI 产品运营 · 内容运营</span></div>
+    <div class="copy">
+      <div class="eye"><i></i> ZHANG CHEN · PORTFOLIO / 2026.12</div>
+      <h1>内容有手感，<br><em>AI</em> 有章法。</h1>
+      <div class="role">张晨 / AI 产品运营作品集</div>
+      <div class="stats">
+        <div><b>19</b><span>公众号推文</span></div>
+        <div><b>14</b><span>人团队</span></div>
+        <div><b>8+</b><span>校园活动</span></div>
+        <div><b>4</b><span>AI / 数据项目</span></div>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="glow"></div>
+      <div class="card a"><img src="assets/shots/ycyw-home.webp" alt=""></div>
+      <div class="card b"><img src="assets/shots/dika-plan.webp" alt=""></div>
+      <div class="tag">AI 协作中 · 4 个项目</div>
+    </div>
+    <div class="url">as5827.github.io/portfolio</div>
+  </div>
+</body>
+</html>

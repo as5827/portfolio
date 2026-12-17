@@ -1,0 +1,18 @@
+# local working files (not part of the published site)
+_shots/
+_src_media/
+.pyfont/
+__pycache__/
+tools/font-chars.txt
+tools/asset_manifest.json
+
+# old deployment scratch scripts
+check_remote.js
+init_payload.json
+init_repo.py
+update_index.py
+upload_via_api.py
+upload_via_api2.py
+
+# generated page PNGs are kept locally for reference; the site uses webp
+assets/page-*.png
