@@ -334,6 +334,7 @@
     .ai-count b { color: var(--mint); font-size: 14px; font-weight: 600; }
     .ai-caption { text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ai-steps { display: flex; flex-direction: column; }
+    .ai-mobile-shot { display: none; }
     .ai-step { min-height: 82vh; display: flex; flex-direction: column; justify-content: center; padding: 30px 0; opacity: 0.32; transition: opacity 0.5s ease; }
     .ai-step:first-child { min-height: 64vh; }
     .ai-step:last-child { min-height: 76vh; }
@@ -544,11 +545,14 @@
       .video-band { grid-template-columns: 1fr; gap: 34px; margin-top: 80px; }
       .ai-intro { grid-template-columns: 1fr; gap: 18px; margin-bottom: 40px; }
       .ai-layout { display: block; }
-      .ai-visual { position: sticky; top: 68px; z-index: 6; background: #070a11; padding-bottom: 8px; }
-      .ai-sticky { position: static; }
-      .ai-stage, .ai-stage.is-tall { height: 38vh; min-height: 260px; }
-      .ai-step { min-height: 64vh; opacity: 0.36; }
-      .ai-step.is-active { opacity: 1; }
+      .ai-visual { display: none; }
+      .ai-step, .ai-step:first-child, .ai-step:last-child { min-height: auto; opacity: 1; padding: 34px 0; }
+      .ai-mobile-shot { display: block; margin: 0 0 22px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-strong); background: #0b0f18; }
+      .ai-mobile-shot img { display: block; width: 100%; }
+      .ai-mobile-shot.wide { aspect-ratio: 2.1 / 1; }
+      .ai-mobile-shot.wide img { height: 100%; object-fit: cover; }
+      .ai-mobile-shot.tall { aspect-ratio: 4 / 3; }
+      .ai-mobile-shot.tall img { height: 100%; object-fit: cover; object-position: top center; }
       .project-grid { grid-template-columns: 1fr; }
       .project-visual { height: 320px; }
       .book-layout { grid-template-columns: 1fr; gap: 30px; }
@@ -881,6 +885,7 @@
           </div>
           <div class="ai-steps">
             <article class="ai-step is-active" data-scene="0">
+              <figure class="ai-mobile-shot wide"><img src="assets/shots/dika-score.webp" alt="传智杯评分维度核对记录" loading="lazy"></figure>
               <p class="scene-kicker">SCENE 01 / 规则</p>
               <h3>先把规则对齐，<br>再开始动手。</h3>
               <p>做传智杯之前，先让 AI 查清赛项规则、评分维度和材料要求；哪些必须交、哪些容易丢分，逐条核对。</p>
@@ -892,6 +897,7 @@
               <div class="scene-evidence"><span>传智杯 AI 创新应用挑战赛</span><span>5 个评分维度</span><span>过程可复现 25%</span></div>
             </article>
             <article class="ai-step" data-scene="1">
+              <figure class="ai-mobile-shot wide"><img src="assets/shots/dika-calc.webp" alt="推荐引擎手算核对记录" loading="lazy"></figure>
               <p class="scene-kicker">SCENE 02 / 计算</p>
               <h3>算得对，<br>才配叫推荐。</h3>
               <p>低卡轻食的套餐推荐里，AI 只负责理解需求与润色文案；BMR / TDEE 用公式算，套餐用组合搜索选。我又让 AI 把关键用例手算核对了一遍。</p>
@@ -903,6 +909,7 @@
               <div class="scene-evidence"><span>Mifflin-St Jeor</span><span>组合搜索</span><span>同参数确定性</span></div>
             </article>
             <article class="ai-step" data-scene="2">
+              <figure class="ai-mobile-shot tall"><img src="assets/shots/ycyw-offscope.webp" alt="问牌牌：有出处的回答与跨省拒答" loading="lazy"></figure>
               <p class="scene-kicker">SCENE 03 / 边界</p>
               <h3>能回答，<br>也敢说“资料里没有”。</h3>
               <p>一城一味的「问牌牌」只答河南的事：答案附依据卡片；资料不够或跨省问题，明确拒答，不硬编。</p>
@@ -914,6 +921,7 @@
               <div class="scene-evidence"><span>检索 + 引用</span><span>资料不足拒答</span><span>跨省不对比</span></div>
             </article>
             <article class="ai-step" data-scene="3">
+              <figure class="ai-mobile-shot tall"><img src="assets/shots/mirror-chat.webp" alt="MirrorOS 对话：结论引用事件编号" loading="lazy"></figure>
               <p class="scene-kicker">SCENE 04 / 证据</p>
               <h3>结论必须挂证据，<br>AI 产出只是草稿。</h3>
               <p>MirrorOS 里，每条结论都要引用真实的事件编号；AI 提炼的内容先进入暂存区，人工确认后才入库。编造的编号会被标红丢弃。</p>
